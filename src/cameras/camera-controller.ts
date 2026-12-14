@@ -155,12 +155,12 @@ export class CameraController {
 
   /** The table with its rails: what a close-up should stay within. */
   private tableBounds(): { halfW: number; halfH: number } {
-    const rim = TABLE_SIZES.cushionWidth + TABLE_SIZES.railWidth;
+    const rim = TABLE_SIZES.rimWidth;
     return { halfW: this.tableW / 2 + rim, halfH: this.tableH / 2 + rim };
   }
 
   private refit(): void {
-    const margin = TABLE_SIZES.cushionWidth + TABLE_SIZES.railWidth + UI_MARGIN;
+    const margin = TABLE_SIZES.rimWidth + UI_MARGIN;
     this.frustum = fitOrthoToTable(this.tableW, this.tableH, margin, this.width / this.height);
     Object.assign(this.camera, this.frustum);
     this.camera.updateProjectionMatrix();
