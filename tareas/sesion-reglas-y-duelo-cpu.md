@@ -1,22 +1,22 @@
-## Título (ES)
+# Título (ES)
 
 Pocket Chaos · Sesión de reglas completas y duelo contra la CPU
 
-## Título (EN)
+# Título (EN)
 
 Pocket Chaos · Complete Rules and CPU Duel Session
 
-## Descripción (ES)
+# Descripción (ES)
 
 Sesión de trabajo para sustituir las reglas, la puntuación, las rondas y la CPU de prueba por las reales y poder jugar una partida completa contra la máquina. Recoge qué hay hecho, qué falta, qué decisiones hay que tomar antes de programar y qué necesita cada área para llegar al objetivo.
 
-## Descripción (EN)
+# Descripción (EN)
 
 Working session to replace the placeholder rules, scoring, rounds and CPU with the real ones and play a complete match against the machine. It records what is done, what is missing, which decisions must be made before coding and what each area needs to reach the goal.
 
-## Contenido (MD) ES
+# Contenido (MD) ES
 
-### Objetivo de la sesión
+## Objetivo de la sesión
 
 Al terminar la sesión se puede abrir el juego, elegir un duelo de **bola 8** o de **bola 9**, elegir el nivel de la CPU (fácil, normal o difícil) y jugar la partida entera hasta que alguien gane, con las reglas reales. Además, el modo Run puntúa los tiros con las reglas reales de puntuación y de rondas.
 
@@ -25,7 +25,7 @@ El trabajo se divide en dos entregas:
 - **Entrega A · Jugable.** Duelo clásico contra la CPU (bola 8 y bola 9).
 - **Entrega B · Reglas completas.** Puntuación Chaos, reglas reales del Run (tiros, objetivos, recarga y monedas) y Duelo Chaos.
 
-### Punto de partida
+## Punto de partida
 
 **Comprobado con las pruebas actuales:** `pnpm check` pasa con 142 tests, el backend con 16 y los scripts con 7. Todo lo que existe funciona, pero las pruebas no cubren reglas, puntuación ni CPU porque son piezas de prueba.
 
@@ -39,7 +39,7 @@ El trabajo se divide en dos entregas:
 - Las cuatro piezas de prueba viven en `src/engine/mocks/index.ts` y se enchufan en `src/app.ts` (línea 98). **No existen** `src/rules`, `src/scoring`, `src/ai` ni `src/run`.
 - El duelo solo se puede iniciar desde el panel temporal (`src/debug/debug-panel.ts`, línea 74). No hay menú de duelo.
 
-### Hallazgos que condicionan el trabajo
+## Hallazgos que condicionan el trabajo
 
 Estos puntos salen de leer el código y obligan a tomar decisiones antes de programar:
 
@@ -52,9 +52,9 @@ Estos puntos salen de leer el código y obligan a tomar decisiones antes de prog
 7. **Chaos Clear no puede ganar la ronda.** `RunPort.roundStatus(run, after)` no recibe el desglose de puntuación, así que no puede saber que hubo Chaos Clear.
 8. **El coste de un tiro no está medido.** La simulación es síncrona y el HANDOFF lo marca como pendiente. La CPU solo dispone de 2 s (RNF-04) y todo su diseño depende de esa cifra.
 
-### Qué toca ahora
+## Qué toca ahora
 
-#### Fase 0 · Antes de programar
+### Fase 0 · Antes de programar
 
 | Tarea | Resultado |
 |---|---|
@@ -70,7 +70,7 @@ Cambios de contrato que hay que acordar (propuesta):
 - Una forma de puntuar un duelo sin `RunState` (racha propia por jugador).
 - Que `roundStatus` o `applyShot` conozcan el Chaos Clear.
 
-#### Entrega A · Duelo jugable contra la CPU
+### Entrega A · Duelo jugable contra la CPU
 
 **A1 · Racks de bola 8 y bola 9.**
 Añadir el rack de bola 8 (triángulo de 15 bolas, 8 en el centro, una lisa y una rayada en las esquinas traseras) y mantener el de bola 9. *Hecho cuando:* ambos racks salen con la misma semilla de forma idéntica y se prueban con tests.
@@ -100,7 +100,7 @@ Elegir bola 8 o bola 9 y el nivel de la CPU desde un menú real (hoy solo existe
 **A6 · Pruebas y comprobación final.**
 Tests de reglas, de la CPU (siempre devuelve un tiro legal) y del motor con las piezas reales. Una partida completa de punta a punta, repitiendo Shoot, recarga y guardado a mitad de partida. *Hecho cuando* `pnpm check` y `pnpm format:check` pasan.
 
-#### Entrega B · Reglas completas
+### Entrega B · Reglas completas
 
 **B1 · Puntuación (`src/scoring`).** Se escribe primero el conjunto de casos de prueba y después el código.
 - Puntos por bola: `(100 + 25 × bandas) × factorOrden`. Se cuentan como máximo 4 bandas. Si la bola no entra, no suma. Los rebotes de la blanca no cuentan.
@@ -120,7 +120,7 @@ Tests de reglas, de la CPU (siempre devuelve un tiro legal) y del motor con las 
 
 **B4 · Pruebas y equilibrado básico.** Tests de cada fórmula, un simulador que juegue rondas automáticas para comprobar que los objetivos no son imposibles ni triviales, y los mismos controles de calidad que la Entrega A.
 
-#### Tarea paralela · Selector de calidad gráfica al abrir
+### Tarea paralela · Selector de calidad gráfica al abrir
 
 **G1 · Selector de gráficos antes de iniciar partida.** Hoy, al abrir el juego o el sandbox en un equipo modesto, el ordenador puede quedarse colgado o ir a tirones. El objetivo es que la persona elija el nivel gráfico **antes de iniciar una partida** (Nueva run o duelo) y antes de que se cree la escena, para que nunca se cargue más de lo que el equipo aguanta y el juego no lague.
 
@@ -141,7 +141,7 @@ Qué hay que hacer:
 
 *Hecho cuando:* antes de iniciar una partida aparece el selector, la escena no se crea hasta elegir, la elección se recuerda y, en un equipo modesto, jugar con la opción Bajo no bloquea ni hace lagear el ordenador. Hay que anotar la medida real (tiempo de carga y FPS por perfil) en la tarea.
 
-### Qué necesitamos de cada área
+## Qué necesitamos de cada área
 
 | Área | Qué se le pide |
 |---|---|
@@ -153,7 +153,7 @@ Qué hay que hacer:
 | **6 · Interfaz y contenido** | Menú del duelo, marcador, avisos de falta, pantalla de resultado, pantalla del selector de calidad (G1) y textos localizados |
 | **7 · Arte y sonido** | Sonidos y avisos de falta, victoria y derrota. Solo si hay tiempo, no bloquea la entrega A |
 
-### Decisiones abiertas
+## Decisiones abiertas
 
 Hay que cerrarlas en la fase 0 y registrarlas en `docs/06-decisiones.md`:
 
@@ -164,7 +164,7 @@ Hay que cerrarlas en la fase 0 y registrarlas en `docs/06-decisiones.md`:
 5. **Ejemplo de racha del promotor.** `docs/04-reglas-y-diseno.md` ya la marca como pendiente de confirmación (1, 2, 4, 5, 6 → racha en 2, 5 y 6). Hay que confirmarla antes de escribir los tests de B1.
 6. **Contrato.** Qué forma exacta toman las ampliaciones de la fase 0.3.
 
-### Orden recomendado
+## Orden recomendado
 
 0. **G1 (selector de calidad)** puede hacerse desde el primer día y en paralelo a todo lo demás, porque no depende de las reglas. Conviene tenerlo hecho antes de que más gente abra el juego en equipos modestos.
 1. Fase 0 completa.
@@ -174,7 +174,7 @@ Hay que cerrarlas en la fase 0 y registrarlas en `docs/06-decisiones.md`:
 5. B1, B2 y B3. B1 y B2 pueden avanzar en paralelo.
 6. B4 y cierre de la Entrega B.
 
-### Riesgos
+## Riesgos
 
 - **Coste del tiro simulado.** Si es alto, la CPU tendrá que probar pocos candidatos y el nivel difícil perderá calidad. Es lo primero que hay que medir.
 - **Cambios de contrato.** Afectan a todos los grupos y al guardado. Hay que avisar antes y subir la versión.
@@ -182,7 +182,7 @@ Hay que cerrarlas en la fase 0 y registrarlas en `docs/06-decisiones.md`:
 - **Reglas con casos límite.** Bola 8 junto con la blanca, saque y bola fuera de la mesa son donde más fallos habrá.
 - **Causa del bloqueo sin confirmar.** Aún no se ha medido qué parte de la carga cuelga el equipo (perfil `High` del sandbox, fibras u otra). G1 debe medirlo antes de dar el problema por resuelto.
 
-### Criterios de aceptación
+## Criterios de aceptación
 
 - [ ] Se puede jugar un duelo completo de bola 8 y otro de bola 9 contra la CPU en los tres niveles
 - [ ] Ninguna falta ni victoria se pita mal en los casos de prueba
@@ -196,7 +196,7 @@ Hay que cerrarlas en la fase 0 y registrarlas en `docs/06-decisiones.md`:
 - [ ] Guardar y recargar a mitad de duelo conserva las reglas y los grupos asignados
 - [ ] `pnpm check` y `pnpm format:check` pasan, y cada PR lleva su registro en `docs/changes`
 
-### Reglas que no se negocian en esta sesión
+## Reglas que no se negocian en esta sesión
 
 - Los cambios en `shared/` se avisan a todos los grupos antes y suben `CONTRACTS_VERSION`.
 - Cada PR lleva su registro en `docs/changes` y la línea bilingüe en `Unreleased`, como pide `CONTRIBUTING.md`.
@@ -204,13 +204,13 @@ Hay que cerrarlas en la fase 0 y registrarlas en `docs/06-decisiones.md`:
 - Código y comentarios en inglés; textos del jugador mediante localización.
 - Nada se da por hecho sin ejecutar las pruebas y anotar el resultado real.
 
-### Fuera de alcance de esta sesión
+## Fuera de alcance de esta sesión
 
 Tienda, cartas, amuletos, bolas especiales, jefes (Guardián, El Banquero, Apagón y Chaos), duelos de jefe con 6 tiros por jugador, Fichas y cosméticos, y cualquier multijugador entre personas. El código de esta sesión debe dejarles el hueco preparado pero no implementarlos.
 
-## Contenido (MD) EN
+# Contenido (MD) EN
 
-### Session goal
+## Session goal
 
 By the end of the session a player can open the game, choose a **8-ball** or **9-ball** duel, pick the CPU level (easy, normal or hard) and play the whole match until someone wins, under the real rules. Run mode also scores shots with the real scoring and round rules.
 
@@ -219,7 +219,7 @@ The work is split in two deliveries:
 - **Delivery A · Playable.** Classic duel against the CPU (8-ball and 9-ball).
 - **Delivery B · Complete rules.** Chaos scoring, the real Run rules (shots, targets, reload and coins) and Chaos Duel.
 
-### Starting point
+## Starting point
 
 **Verified with the current tests:** `pnpm check` passes with 142 tests, the backend with 16 and the scripts with 7. Everything that exists works, but the tests do not cover rules, scoring or the CPU because those pieces are placeholders.
 
@@ -233,7 +233,7 @@ The work is split in two deliveries:
 - The four placeholders live in `src/engine/mocks/index.ts` and are wired in `src/app.ts` (line 98). `src/rules`, `src/scoring`, `src/ai` and `src/run` **do not exist**.
 - The duel can only be started from the temporary panel (`src/debug/debug-panel.ts`, line 74). There is no duel menu.
 
-### Findings that constrain the work
+## Findings that constrain the work
 
 These come from reading the code and require decisions before coding:
 
@@ -246,9 +246,9 @@ These come from reading the code and require decisions before coding:
 7. **Chaos Clear cannot win the round.** `RunPort.roundStatus(run, after)` does not receive the score breakdown, so it cannot know a Chaos Clear happened.
 8. **The cost of a shot is not measured.** The simulation is synchronous and the HANDOFF lists it as pending. The CPU only has 2 s (RNF-04) and its whole design depends on that figure.
 
-### What comes now
+## What comes now
 
-#### Phase 0 · Before coding
+### Phase 0 · Before coding
 
 | Task | Result |
 |---|---|
@@ -264,7 +264,7 @@ Contract changes to agree on (proposal):
 - A way to score a duel without `RunState` (each player's own streak).
 - `roundStatus` or `applyShot` must be aware of Chaos Clear.
 
-#### Delivery A · Playable duel against the CPU
+### Delivery A · Playable duel against the CPU
 
 **A1 · 8-ball and 9-ball racks.**
 Add the 8-ball rack (15-ball triangle, 8 in the centre, one solid and one stripe in the back corners) and keep the 9-ball one. *Done when:* both racks come out identical for the same seed and are covered by tests.
@@ -294,7 +294,7 @@ Choose 8-ball or 9-ball and the CPU level from a real menu (today only the tempo
 **A6 · Tests and final check.**
 Tests for rules, for the CPU (it always returns a legal shot) and for the engine with the real pieces. One full match end to end, including saving and reloading mid-match. *Done when* `pnpm check` and `pnpm format:check` pass.
 
-#### Delivery B · Complete rules
+### Delivery B · Complete rules
 
 **B1 · Scoring (`src/scoring`).** The test cases are written first and the code after.
 - Points per ball: `(100 + 25 × cushions) × orderFactor`. At most 4 cushions count. A ball that is not potted scores nothing. Cue ball bounces do not count.
@@ -314,7 +314,7 @@ Tests for rules, for the CPU (it always returns a legal shot) and for the engine
 
 **B4 · Tests and basic balancing.** Tests for every formula, a simulator that plays automatic rounds to check that targets are neither impossible nor trivial, and the same quality checks as Delivery A.
 
-#### Parallel task · Graphics quality selector before starting
+### Parallel task · Graphics quality selector before starting
 
 **G1 · Graphics selector before starting a match.** Today, opening the game or the sandbox on a modest computer can freeze it or make it stutter. The goal is for the player to choose the graphics level **before starting a match** (New run or duel) and before the scene is created, so that more is never loaded than the computer can handle and the game does not lag.
 
@@ -335,7 +335,7 @@ What to do:
 
 *Done when:* the selector appears before a match starts, the scene is not created until a choice is made, the choice is remembered and, on a modest computer, playing with the Low option neither freezes nor lags the machine. The actual measurement (load time and FPS per profile) must be recorded in the task.
 
-### What we need from each area
+## What we need from each area
 
 | Area | What is asked |
 |---|---|
@@ -347,7 +347,7 @@ What to do:
 | **6 · Interface and content** | Duel menu, scoreboard, foul notices, result screen, quality selector screen (G1) and localised texts |
 | **7 · Art and sound** | Sounds and notices for fouls, wins and losses. Only if time allows, it does not block Delivery A |
 
-### Open decisions
+## Open decisions
 
 They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 
@@ -358,7 +358,7 @@ They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 5. **The promoter's streak example.** `docs/04-reglas-y-diseno.md` already marks it as pending confirmation (1, 2, 4, 5, 6 → streak on 2, 5 and 6). It must be confirmed before writing the B1 tests.
 6. **Contract.** The exact shape of the phase 0.3 extensions.
 
-### Recommended order
+## Recommended order
 
 0. **G1 (quality selector)** can be done from day one and in parallel with everything else, because it does not depend on the rules. It is best finished before more people open the game on modest computers.
 1. Complete phase 0.
@@ -368,7 +368,7 @@ They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 5. B1, B2 and B3. B1 and B2 can progress in parallel.
 6. B4 and close Delivery B.
 
-### Risks
+## Risks
 
 - **Cost of the simulated shot.** If it is high, the CPU can try only a few candidates and the hard level loses quality. It is the first thing to measure.
 - **Contract changes.** They affect every group and the save. Notice must be given first and the version bumped.
@@ -376,7 +376,7 @@ They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 - **Rules edge cases.** 8-ball together with the cue ball, the break and a ball off the table are where most bugs will appear.
 - **Cause of the freeze unconfirmed.** It has not been measured which part of the load freezes the computer (the sandbox `High` profile, the fibers or something else). G1 must measure it before the problem is considered solved.
 
-### Acceptance criteria
+## Acceptance criteria
 
 - [ ] A complete 8-ball duel and a 9-ball duel can be played against the CPU on all three levels
 - [ ] No foul or win is called wrongly in the test cases
@@ -390,7 +390,7 @@ They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 - [ ] Saving and reloading mid-duel keeps the rules and the assigned groups
 - [ ] `pnpm check` and `pnpm format:check` pass, and every PR carries its record in `docs/changes`
 
-### Rules that are not negotiable in this session
+## Rules that are not negotiable in this session
 
 - Changes in `shared/` are announced to every group first and bump `CONTRACTS_VERSION`.
 - Every PR carries its record in `docs/changes` and the bilingual line in `Unreleased`, as `CONTRIBUTING.md` requires.
@@ -398,6 +398,6 @@ They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 - Code and comments in English; player text through localisation.
 - Nothing is assumed done without running the tests and recording the actual result.
 
-### Out of scope for this session
+## Out of scope for this session
 
 Shop, cards, amulets, special balls, bosses (Guardian, The Banker, Blackout and Chaos), boss duels with 6 shots per player, Chips and cosmetics, and any multiplayer between people. The code of this session must leave room for them but not implement them.
