@@ -83,7 +83,7 @@ Open <http://localhost:5173> for the development panel or <http://localhost:5173
 
 To deploy the frontend with Node, run `pnpm install --frozen-lockfile --prod=false` and `pnpm build` at build time. Keep `dist/` in the runtime environment, install the production dependencies, and start with `NODE_ENV=production node server.js`. The static server listens on `PORT` (5173 by default). The graphics demo runs in development. To serve the Django API as well, see the [deployment configuration](deploy/README.md).
 
-For deployments under a URL subpath, set `PUBLIC_BASE_PATH` with leading and trailing slashes (for example, `/proyectos/2026-2027/billar/web/`) at build time and at startup.
+The [portable distribution](docs/compiled-dist.md) supports root and nested paths. If server.js receives the full prefix, set PUBLIC_BASE_PATH at startup. Configure the API separately.
 
 ## 🧪 Running the Tests
 

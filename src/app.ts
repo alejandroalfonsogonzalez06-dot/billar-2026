@@ -31,7 +31,7 @@ export async function createApp(ports: EnginePorts = createAppPorts()): Promise<
   const store = createBrowserStore();
   const saves = new SaveManager({ store, engineVersion: realityVersion });
   const engine = new GameEngine({ ports });
-  const api = new ApiClient(`${import.meta.env.BASE_URL}api/v1`);
+  const api = new ApiClient(import.meta.env.VITE_API_BASE_URL);
   const sync = new SyncService(api, saves, store);
 
   // 1. Load the local save and continue the game if there was one.

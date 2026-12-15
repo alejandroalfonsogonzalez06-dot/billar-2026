@@ -1,0 +1,22 @@
+- ID: 2026-12-15-production-base
+- Date: 2026-12-15
+- Human: Santiago Fernández Sánchez
+- GitHub: @S-Santiago
+- Collaborators: none
+- AI: Codex | OpenAI | GPT-6 | unknown | audit, build configuration, tests, docs and PR
+- Roles: Santiago Fernández Sánchez definió el despliegue / specified the deployment
+- Type: Fixed / Corregido
+- ES: El juego, el sandbox y la PWA funcionan en subdirectorios.
+- EN: The game, sandbox and PWA work in subdirectories.
+- Motivation: Evitar recursos y alcance PWA en la raíz del dominio compartido / Avoid root assets and root PWA scope on shared hosts
+- Components: vite.config.ts, src/app.ts, dist/, scripts/test_distribution.py, README.md, README.en.md, docs/compiled-dist.md, CONTRIBUTIONS.md, RELEASE_NOTES.md
+- Decisions: Base relativa, API independiente y exclusión del sandbox con parámetros del fallback / Relative base, separate API and sandbox query exclusion from navigation fallback
+- Tests: pnpm install --frozen-lockfile, pnpm build, pnpm check, pnpm format:check, python3 -B -m unittest discover -s scripts, DJANGO_DEBUG=true python3 manage.py test (backend), Brave via Playwright on localhost at / and /proyectos/2026-2027/billar/web/
+- Results: pnpm check (142), format, Django (16), Python (7) OK. 16 archivos HTTP, ambas entradas, WebGL, fibras, Vintage, tiro, audio, alcance, actualización y recarga offline correctos / 16 HTTP files, both entries, WebGL, fibers, Vintage, shot, audio, scope, update and offline reload passed
+- Limitations: Simulación local con Django, sin despliegue ni prueba del iframe externo. Si la API usaba un prefijo personalizado, configurar VITE_API_BASE_URL / Local simulation with Django, no deployment or external iframe test. For a previously prefixed API set VITE_API_BASE_URL
+- Breaking: none
+- SemVer: patch
+- Commits: git
+- PR: github
+- References: docs/compiled-dist.md, PR #16
+- Origin: none
