@@ -120,7 +120,7 @@ Tests de reglas, de la CPU (siempre devuelve un tiro legal) y del motor con las 
 
 **B4 · Pruebas y equilibrado básico.** Tests de cada fórmula, un simulador que juegue rondas automáticas para comprobar que los objetivos no son imposibles ni triviales, y los mismos controles de calidad que la Entrega A.
 
-### Tarea paralela · Selector de calidad gráfica al abrir
+### Tarea paralela · Selector de calidad gráfica antes de iniciar
 
 **G1 · Selector de gráficos antes de iniciar partida.** Hoy, al abrir el juego o el sandbox en un equipo modesto, el ordenador puede quedarse colgado o ir a tirones. El objetivo es que la persona elija el nivel gráfico **antes de iniciar una partida** (Nueva run o duelo) y antes de que se cree la escena, para que nunca se cargue más de lo que el equipo aguanta y el juego no lague.
 
