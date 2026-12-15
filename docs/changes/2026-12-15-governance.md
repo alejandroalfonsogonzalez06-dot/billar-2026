@@ -1,0 +1,22 @@
+- ID: 2026-12-15-governance
+- Date: 2026-12-15
+- Human: Santiago Fernández Sánchez
+- GitHub: @S-Santiago
+- Collaborators: none
+- AI: Codex | OpenAI | GPT-6 | unknown | audit, implementation, tests and PR
+- Roles: Santiago Fernández Sánchez defined scope and policy requirements
+- Type: Documentation / Documentación
+- ES: Se exige un registro bilingüe por PR con autoría, pruebas y uso de IA.
+- EN: Each PR requires a bilingual record of authorship, tests and AI use.
+- Motivation: Preserve attribution across contributors and tools
+- Components: Contributor guides, PR template, release notes, workflow and validator
+- Decisions: Reuse both existing owners and workflow guide, derive links from Git, compare PR trees
+- Tests: python3 -B -m unittest discover -s scripts, contribution validator against origin/main, Django tests, pnpm check
+- Results: Validator and unit suite passed, 16 Django tests passed, local frontend blocked by missing ESLint and disk space during offline install
+- Limitations: CI cannot verify truth, required checks need an administrator
+- Breaking: none
+- SemVer: none
+- Commits: git
+- PR: github
+- References: docs/flujo-de-trabajo.md, ruleset 29094111
+- Origin: none

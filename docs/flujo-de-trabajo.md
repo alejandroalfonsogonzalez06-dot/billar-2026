@@ -28,15 +28,7 @@ Si CI falla, el PR no se puede fusionar. Abre el job en rojo en la pestaña **Ch
 
 ## Proteger `main` (lo hace una vez quien administra el repositorio)
 
-GitHub no permite configurarlo desde un fichero, así que hay que hacerlo en la web:
-
-1. **Settings → Branches → Add branch ruleset** (o *Add rule*), rama `main`.
-2. Marca **Require a pull request before merging**, con **1 aprobación**.
-3. Marca **Require status checks to pass** y añade `frontend`, `backend` y `secrets`. (Aparecen en la lista después de que CI se haya ejecutado una vez.)
-4. Marca **Require branches to be up to date before merging**.
-5. Marca **Block force pushes** y desmarca *Allow bypass* para que la regla valga también para administradores.
-
-Con esto se cumple: *nada entra en `main` sin revisión ni con tests rotos*.
+Sigue el [protocolo común](../CONTRIBUTING.md) para el registro, las notas, el check adicional contributions y la configuración del ruleset existente. Las obligaciones de revisión y CI se aplican incluso mientras se configura GitHub.
 
 ## Normas que no se negocian
 
