@@ -19,3 +19,5 @@ EN · For earlier changes use [Git](https://github.com/thedevhub-uea/billar-2026
 ## Distribución compilada / Compiled distribution
 
 [2026-12-15-compiled-dist](docs/changes/2026-12-15-compiled-dist.md) · [Ejecución y regeneración / Run and rebuild](docs/compiled-dist.md)
+
+[2026-12-15-production-base](docs/changes/2026-12-15-production-base.md) · [Despliegue en subdirectorios / Subdirectory deployment](docs/compiled-dist.md)

@@ -12,6 +12,8 @@
 
 ### Fixed / Corregido
 
+- [2026-12-15-production-base](docs/changes/2026-12-15-production-base.md) — El juego, el sandbox y la PWA funcionan en subdirectorios. / The game, sandbox and PWA work in subdirectories.
+
 ### Removed / Eliminado
 
 ### Security / Seguridad
