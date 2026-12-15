@@ -120,16 +120,37 @@ Tests de reglas, de la CPU (siempre devuelve un tiro legal) y del motor con las 
 
 **B4 · Pruebas y equilibrado básico.** Tests de cada fórmula, un simulador que juegue rondas automáticas para comprobar que los objetivos no son imposibles ni triviales, y los mismos controles de calidad que la Entrega A.
 
+#### Tarea paralela · Selector de calidad gráfica al abrir
+
+**G1 · Selector de gráficos antes de iniciar partida.** Hoy, al abrir el juego o el sandbox en un equipo modesto, el ordenador puede quedarse colgado o ir a tirones. El objetivo es que la persona elija el nivel gráfico **antes de iniciar una partida** (Nueva run o duelo) y antes de que se cree la escena, para que nunca se cargue más de lo que el equipo aguanta y el juego no lague.
+
+Qué hay hoy (comprobado en el código):
+- **El juego** (`mountReality`, `src/reality/game-view.ts`) fuerza el perfil `Low` y las fibras `Performance`. No se puede elegir y no hay pantalla previa.
+- **El sandbox** arranca por defecto en el perfil `High` (`src/reality/config.ts`, líneas 54-56). El selector de calidad existe, pero está dentro del panel (`src/reality/ui/panels.ts`, línea 310), así que solo se puede usar cuando la escena ya se ha cargado con ese perfil. No se ha medido si esa carga es la que bloquea el equipo.
+- Los perfiles disponibles son `Low`, `Medium`, `High` y `Ultra`, y las fibras tienen sus presets (`Performance`, `Balanced`, `Extreme` y `Unrestricted`).
+- Existe un `QualityManager` con detección automática por FPS y contador con F3 (`src/render/`), pero pertenece a la vista anterior, que queda fuera de las dos entradas.
+- F8 ya recupera el modo de fibras `Texture Only`.
+
+Qué hay que hacer:
+1. Pantalla o diálogo previo con las opciones (por ejemplo, Bajo, Medio, Alto y Ultra), que se muestra **antes de iniciar la partida** y antes de crear `View` y el mundo. Hoy `mountReality` crea la escena en cuanto se monta, así que habrá que retrasar ese montaje hasta que la persona confirme el nivel.
+2. Preselección segura: **Bajo** por defecto, o un perfil elegido de forma automática con una comprobación ligera (por ejemplo, WebGL 2 disponible y número de núcleos).
+3. Recordar la elección en el almacenamiento local y poder cambiarla desde ajustes. Si el almacenamiento falla, el selector sigue funcionando.
+4. Aplicar el mismo selector al juego y al sandbox, con una única fuente de verdad para los perfiles.
+5. Que el sandbox deje de arrancar en `High` si la persona no lo ha elegido.
+6. Textos del selector localizados, en español e inglés.
+
+*Hecho cuando:* antes de iniciar una partida aparece el selector, la escena no se crea hasta elegir, la elección se recuerda y, en un equipo modesto, jugar con la opción Bajo no bloquea ni hace lagear el ordenador. Hay que anotar la medida real (tiempo de carga y FPS por perfil) en la tarea.
+
 ### Qué necesitamos de cada área
 
 | Área | Qué se le pide |
 |---|---|
 | **1 · Física y mesa** | Rack de bola 8. Medir el coste de un tiro. Confirmar el orden de ids en los choques y valorar un evento para la bola que cae de la mesa |
-| **2 · Gráficos y cámaras** | Mostrar la bola en mano y su colocación. Mantener la cámara lenta y los efectos con los eventos reales |
+| **2 · Gráficos y cámaras** | Mostrar la bola en mano y su colocación. Mantener la cámara lenta y los efectos con los eventos reales. Selector de calidad gráfica (G1) y medir la carga por perfil |
 | **3 · Reglas, puntuación y CPU** | Reglas de bola 8 y 9, puntuación, CPU y su Worker. Son las tareas A2-A4 y B1 |
 | **4 · Modo roguelike** | Reglas reales del Run (B2) y revisión de la puntuación |
 | **5 · Infraestructura** | Cambios de contrato, migración del guardado y configuración del Worker en la compilación |
-| **6 · Interfaz y contenido** | Menú del duelo, marcador, avisos de falta, pantalla de resultado y textos localizados |
+| **6 · Interfaz y contenido** | Menú del duelo, marcador, avisos de falta, pantalla de resultado, pantalla del selector de calidad (G1) y textos localizados |
 | **7 · Arte y sonido** | Sonidos y avisos de falta, victoria y derrota. Solo si hay tiempo, no bloquea la entrega A |
 
 ### Decisiones abiertas
@@ -145,6 +166,7 @@ Hay que cerrarlas en la fase 0 y registrarlas en `docs/06-decisiones.md`:
 
 ### Orden recomendado
 
+0. **G1 (selector de calidad)** puede hacerse desde el primer día y en paralelo a todo lo demás, porque no depende de las reglas. Conviene tenerlo hecho antes de que más gente abra el juego en equipos modestos.
 1. Fase 0 completa.
 2. A1 y A2, y de ahí A5 en paralelo, ya que con las reglas de bola 8 se puede probar contra la CPU de prueba.
 3. A3 y A4.
@@ -158,6 +180,7 @@ Hay que cerrarlas en la fase 0 y registrarlas en `docs/06-decisiones.md`:
 - **Cambios de contrato.** Afectan a todos los grupos y al guardado. Hay que avisar antes y subir la versión.
 - **Partidas guardadas antiguas.** Un duelo guardado antes del cambio tiene que migrar o descartarse con aviso.
 - **Reglas con casos límite.** Bola 8 junto con la blanca, saque y bola fuera de la mesa son donde más fallos habrá.
+- **Causa del bloqueo sin confirmar.** Aún no se ha medido qué parte de la carga cuelga el equipo (perfil `High` del sandbox, fibras u otra). G1 debe medirlo antes de dar el problema por resuelto.
 
 ### Criterios de aceptación
 
@@ -166,6 +189,7 @@ Hay que cerrarlas en la fase 0 y registrarlas en `docs/06-decisiones.md`:
 - [ ] La CPU decide en 2 s o menos, sin congelar la pantalla, y siempre hace un tiro legal
 - [ ] La CPU difícil le gana a la fácil casi siempre
 - [ ] El duelo se puede iniciar y jugar desde un menú, sin el panel temporal
+- [ ] Antes de iniciar una partida se elige la calidad gráfica, antes de crear la escena, y la elección se recuerda
 - [ ] La puntuación coincide con todos los casos de prueba y se muestra desglosada
 - [ ] El Run usa los tiros, objetivos, recarga y monedas reales
 - [ ] El Duelo Chaos puntúa y decide ganador por puntos
@@ -290,16 +314,37 @@ Tests for rules, for the CPU (it always returns a legal shot) and for the engine
 
 **B4 · Tests and basic balancing.** Tests for every formula, a simulator that plays automatic rounds to check that targets are neither impossible nor trivial, and the same quality checks as Delivery A.
 
+#### Parallel task · Graphics quality selector before starting
+
+**G1 · Graphics selector before starting a match.** Today, opening the game or the sandbox on a modest computer can freeze it or make it stutter. The goal is for the player to choose the graphics level **before starting a match** (New run or duel) and before the scene is created, so that more is never loaded than the computer can handle and the game does not lag.
+
+What exists today (verified in the code):
+- **The game** (`mountReality`, `src/reality/game-view.ts`) forces the `Low` profile and the `Performance` fibers. It cannot be chosen and there is no screen beforehand.
+- **The sandbox** starts in the `High` profile by default (`src/reality/config.ts`, lines 54-56). A quality selector exists, but it is inside the panel (`src/reality/ui/panels.ts`, line 310), so it can only be used once the scene has already loaded with that profile. It has not been measured whether that load is what freezes the computer.
+- The available profiles are `Low`, `Medium`, `High` and `Ultra`, and the fibers have their presets (`Performance`, `Balanced`, `Extreme` and `Unrestricted`).
+- A `QualityManager` with automatic FPS detection and an F3 counter exists (`src/render/`), but it belongs to the earlier view, which is outside both entry points.
+- F8 already restores the `Texture Only` fiber mode.
+
+What to do:
+1. A screen or dialog beforehand with the options (for example Low, Medium, High and Ultra), shown **before starting the match** and before `View` and the world are created. Today `mountReality` creates the scene as soon as it mounts, so that mounting must be delayed until the player confirms the level.
+2. A safe preselection: **Low** by default, or a profile chosen automatically with a light check (for example WebGL 2 available and core count).
+3. Remember the choice in local storage and allow changing it from settings. If storage fails, the selector still works.
+4. Apply the same selector to the game and the sandbox, with a single source of truth for the profiles.
+5. The sandbox stops starting in `High` unless the player has chosen it.
+6. Selector texts localised, in Spanish and English.
+
+*Done when:* the selector appears before a match starts, the scene is not created until a choice is made, the choice is remembered and, on a modest computer, playing with the Low option neither freezes nor lags the machine. The actual measurement (load time and FPS per profile) must be recorded in the task.
+
 ### What we need from each area
 
 | Area | What is asked |
 |---|---|
 | **1 · Physics and table** | 8-ball rack. Measure the cost of a shot. Confirm the id order in collisions and consider an event for a ball leaving the table |
-| **2 · Graphics and cameras** | Show ball in hand and its placement. Keep slow motion and effects working with the real events |
+| **2 · Graphics and cameras** | Show ball in hand and its placement. Keep slow motion and effects working with the real events. Graphics quality selector (G1) and measure the load per profile |
 | **3 · Rules, scoring and CPU** | 8-ball and 9-ball rules, scoring, CPU and its Worker. These are tasks A2-A4 and B1 |
 | **4 · Roguelike mode** | Real Run rules (B2) and review of scoring |
 | **5 · Infrastructure** | Contract changes, save migration and Worker build configuration |
-| **6 · Interface and content** | Duel menu, scoreboard, foul notices, result screen and localised texts |
+| **6 · Interface and content** | Duel menu, scoreboard, foul notices, result screen, quality selector screen (G1) and localised texts |
 | **7 · Art and sound** | Sounds and notices for fouls, wins and losses. Only if time allows, it does not block Delivery A |
 
 ### Open decisions
@@ -315,6 +360,7 @@ They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 
 ### Recommended order
 
+0. **G1 (quality selector)** can be done from day one and in parallel with everything else, because it does not depend on the rules. It is best finished before more people open the game on modest computers.
 1. Complete phase 0.
 2. A1 and A2, and A5 in parallel, since with the 8-ball rules it can be tested against the placeholder CPU.
 3. A3 and A4.
@@ -328,6 +374,7 @@ They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 - **Contract changes.** They affect every group and the save. Notice must be given first and the version bumped.
 - **Old saved games.** A duel saved before the change must migrate or be discarded with a notice.
 - **Rules edge cases.** 8-ball together with the cue ball, the break and a ball off the table are where most bugs will appear.
+- **Cause of the freeze unconfirmed.** It has not been measured which part of the load freezes the computer (the sandbox `High` profile, the fibers or something else). G1 must measure it before the problem is considered solved.
 
 ### Acceptance criteria
 
@@ -336,6 +383,7 @@ They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 - [ ] The CPU decides in 2 s or less, without freezing the screen, and always makes a legal shot
 - [ ] The hard CPU beats the easy one almost every time
 - [ ] The duel can be started and played from a menu, without the temporary panel
+- [ ] Graphics quality is chosen before a match starts, before the scene is created, and the choice is remembered
 - [ ] Scoring matches every test case and is shown broken down
 - [ ] Run uses the real shots, targets, reload and coins
 - [ ] Chaos Duel scores and decides the winner by points
