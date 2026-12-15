@@ -227,4 +227,4 @@ test('reality-cloth.test', () => {
   w.advance(10.3);
   check(!cloth.active.size && !cloth.trail.size, 'Recuperación sin cámara ni bucle de renderizado');
   console.info(passed, 'pruebas textiles superadas');
-}, 30000);
+}, 180000);

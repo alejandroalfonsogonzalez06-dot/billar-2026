@@ -133,7 +133,7 @@ void main(){
  vec3 color=mix(diffuse,spec*(.1+.9*ao),f*(1.-rough*.49));
  if(centers[id].y>0.)color*=.65+.35*soft;
  color+=vec3(.08,.084,.085)*pow(sat(dot(normalize(v+fill),n)),16.);
- 
+
  color+=warm*(.038*pow(sat(dot(reflect(-key,n),v)),18.)+.012*scratch);
  if(mode==11)color=vec3(.15,.55,1.);
  gl_FragColor=vec4(debugSurface(color,n,rough,p),1.);

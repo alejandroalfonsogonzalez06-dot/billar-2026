@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { gamePhysics as physics } from '../src/reality/game-physics';
+import { gamePhysics as physics, gameWorld, loadTable } from '../src/reality/game-physics';
 const shot = { angle: 0, power: 0.8, spin: { x: 0, y: 0 } };
 test('replays a break deterministically without mutating a save', () => {
   const rack = physics.createRack('club', 'duel');
@@ -20,4 +20,13 @@ test('maps the lower side pocket and keeps playback ticks relative', () => {
     expect.objectContaining({ type: 'ball_potted', ball: 0, pocket: 4 }),
   );
   expect(r.finalState.tick).toBe(3000 + r.events.at(-1)!.tick);
+});
+test('keeps special IDs and maps side spin into a rotating 3D ball', () => {
+  const rack = physics.createRack('club', 'run');
+  rack.balls[1]!.special = 'test';
+  const w = gameWorld();
+  loadTable(w, rack, { ...shot, spin: { x: 0.5, y: -0.25 } });
+  w.advance(0.23);
+  expect(Math.abs(w.balls[0]!.w.y)).toBeGreaterThan(1);
+  expect(physics.simulate(rack, shot).finalState.balls[1]!.special).toBe('test');
 });

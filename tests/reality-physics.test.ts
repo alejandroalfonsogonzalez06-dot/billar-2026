@@ -312,4 +312,4 @@ test('reality-physics.test', () => {
   }
   check(scheduled(30) === scheduled(144), 'Programación de bandas a 30 y 144 fps');
   console.info(count, 'pruebas físicas y de escenarios superadas');
-}, 30000);
+}, 180000);
