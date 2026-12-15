@@ -31,7 +31,7 @@ El trabajo se divide en dos entregas:
 
 | Ya está hecho | Todavía es de prueba |
 |---|---|
-| Física y gráficos 3D reales (Billiards Reality), cámaras, apuntado, tiro y cámara lenta | **Reglas** (`MockRules`) |
+| Física y gráficos 3D reales, cámaras, apuntado, tiro y cámara lenta | **Reglas** (`MockRules`) |
 | Motor de partida: fases, turnos, bola en mano, turno de la CPU y fin de partida (`src/engine/game-engine.ts`, líneas 389-426) | **Puntuación** (`MockScoring`) |
 | Guardado local y sincronización con el servidor | **Rondas y economía** (`MockRun`) |
 | Rack real de bola 9 y de triángulo de 15 bolas (`src/physics/rack.ts`) | **CPU** (`MockCpu`, tira al azar) |
@@ -225,7 +225,7 @@ The work is split in two deliveries:
 
 | Already done | Still a placeholder |
 |---|---|
-| Real physics and 3D graphics (Billiards Reality), cameras, aiming, shooting and slow motion | **Rules** (`MockRules`) |
+| Real physics and 3D graphics, cameras, aiming, shooting and slow motion | **Rules** (`MockRules`) |
 | Match engine: phases, turns, ball in hand, CPU turn and game over (`src/engine/game-engine.ts`, lines 389-426) | **Scoring** (`MockScoring`) |
 | Local save and server sync | **Rounds and economy** (`MockRun`) |
 | Real 9-ball rack and 15-ball triangle rack (`src/physics/rack.ts`) | **CPU** (`MockCpu`, shoots at random) |
