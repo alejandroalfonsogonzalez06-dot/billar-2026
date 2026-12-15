@@ -8,6 +8,8 @@
 
 ### Changed / Modificado
 
+- [2026-12-15-compiled-dist](docs/changes/2026-12-15-compiled-dist.md) — La distribución incluye el juego y el sandbox listos para servir por HTTP. / The distribution includes the game and sandbox ready to serve over HTTP.
+
 ### Fixed / Corregido
 
 ### Removed / Eliminado
