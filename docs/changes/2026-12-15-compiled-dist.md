@@ -1,0 +1,22 @@
+- ID: 2026-12-15-compiled-dist
+- Date: 2026-12-15
+- Human: Santiago Fernández Sánchez
+- GitHub: @S-Santiago
+- Collaborators: none
+- AI: Codex | OpenAI | GPT-6 | unknown | build, validation, documentation and PR
+- Roles: Santiago Fernández Sánchez definió el alcance / defined the scope
+- Type: Changed / Modificado
+- ES: La distribución incluye el juego y el sandbox listos para servir por HTTP.
+- EN: The distribution includes the game and sandbox ready to serve over HTTP.
+- Motivation: Ejecutar sin instalar Node / Run without installing Node
+- Components: dist/, .gitignore, docs/compiled-dist.md, CONTRIBUTIONS.md, RELEASE_NOTES.md
+- Decisions: Regenerar desde 8d0ecb4 porque faltaba el sandbox en Git y el paquete local difería. Solo se permite dist/ en la raíz. / Rebuild from 8d0ecb4 because Git lacked the sandbox and the local bundle differed. Allow only root dist/.
+- Tests: pnpm install --frozen-lockfile, pnpm build, pnpm check, pnpm format:check, python3 -B -m unittest discover -s scripts, DJANGO_DEBUG=true python3 manage.py test (backend), Python HTTP + Brave via Playwright
+- Results: 142 frontend, 16 Django, 5 protocolo y 16 archivos HTTP correctos. Ambas páginas con canvas y service worker activo. / 142 frontend, 16 Django, 5 policy tests and 16 HTTP files passed. Both pages showed a canvas with an active service worker.
+- Limitations: Servir en raíz. Sin Django no hay cuentas ni sincronización (404 CSRF). Vite avisa del paquete compartido de 704 kB. / Serve at root. Accounts and sync require Django (CSRF 404). Vite warns about the 704 kB shared chunk.
+- Breaking: none
+- SemVer: none
+- Commits: git
+- PR: github
+- References: docs/compiled-dist.md, PR #15
+- Origin: none

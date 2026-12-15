@@ -15,3 +15,7 @@ git tag --contains "$sha"
 
 ES · Para cambios anteriores al protocolo, consulta [Git](https://github.com/thedevhub-uea/billar-2026/commits/main/) y los PR originales sin inferir uso de IA.
 EN · For earlier changes use [Git](https://github.com/thedevhub-uea/billar-2026/commits/main/) and original PRs without inferring AI involvement.
+
+## Distribución compilada / Compiled distribution
+
+[2026-12-15-compiled-dist](docs/changes/2026-12-15-compiled-dist.md) · [Ejecución y regeneración / Run and rebuild](docs/compiled-dist.md)
