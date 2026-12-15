@@ -122,3 +122,5 @@ For deployments under a URL subpath, set `PUBLIC_BASE_PATH` with leading and tra
 - [ ] All main systems are implemented and connected
 - [ ] The README is complete and up to date
 - [ ] All tests pass
+
+[Shared engine and sandbox](HANDOFF.md) · Run `pnpm dev` and open `/` or `/sandbox.html`.

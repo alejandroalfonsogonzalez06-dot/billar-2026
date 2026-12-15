@@ -69,3 +69,15 @@ body {
 .debug details {
   margin: 0.5rem 0;
 }
+.debug #table {
+  width: min(940px, calc(100vw - 56px));
+  height: auto;
+  aspect-ratio: 1.65;
+  align-self: flex-start;
+}
+.debug a {
+  color: #b4edc5;
+}
+.debug #angle {
+  width: 5rem;
+}
