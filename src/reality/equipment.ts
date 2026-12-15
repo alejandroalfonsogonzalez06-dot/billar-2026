@@ -45,11 +45,11 @@ export type Kind = keyof typeof inventory;
 export type Gear = { [K in Kind]: keyof (typeof inventory)[K] };
 export type Model = Gear[Kind];
 export const defaults: Gear = { table: 'studio', cue: 'studio' };
-const key = 'billiards.equipment.v1';
+const equipmentStorageName = 'billiards.equipment.v1';
 export function preferences(): Gear {
   const result = { ...defaults };
   try {
-    const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+    const saved = JSON.parse(localStorage.getItem(equipmentStorageName) ?? '{}');
     for (const kind of ['table', 'cue'] as const)
       if (Object.hasOwn(inventory[kind], saved[kind])) result[kind] = saved[kind];
   } catch {
@@ -59,7 +59,7 @@ export function preferences(): Gear {
 }
 export function save(gear: Gear) {
   try {
-    localStorage.setItem(key, JSON.stringify(gear));
+    localStorage.setItem(equipmentStorageName, JSON.stringify(gear));
     return true;
   } catch {
     return false;
