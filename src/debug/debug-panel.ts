@@ -1,3 +1,4 @@
+import { mountReality } from '../reality/game-view';
 /**
  * TEMPORARY developer panel. It is not the game UI (that belongs to group 6, in src/ui).
  * It lets everyone drive the engine with the mocks, check the save/reload cycle and
@@ -10,13 +11,15 @@ export function mountDebugPanel(root: HTMLElement, app: App): void {
   const { engine } = app;
   root.innerHTML = `
     <div class="debug">
-      <canvas id="table" width="672" height="336" aria-label="Table, top view"></canvas>
+      <canvas id="table" width="672" height="336" aria-label="Pocket Chaos"></canvas>
       <aside>
         <h1>Pocket Chaos <small>dev panel</small></h1>
         <p id="notice" role="status"></p>
         <dl id="state"></dl>
         <div id="actions"></div>
-        <label>Power <input id="power" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+        <a href="./sandbox.html">Billiards Reality · Sandbox</a><br>
+<label><input id="fibers" type="checkbox"> Dynamic fibers (F8 to reset)</label><br>
+        <label>Angle ° <input id="angle" type="number" step="1" value="0"></label><br><label>Power <input id="power" type="range" min="0" max="1" step="0.01" value="0.8"></label>
         <label>Speed <input id="speed" type="range" min="0.1" max="1" step="0.05" value="1"></label>
         <details>
           <summary>Account &amp; sync</summary>
@@ -37,7 +40,11 @@ export function mountDebugPanel(root: HTMLElement, app: App): void {
 
   const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
   const canvas = $<HTMLCanvasElement>('table');
-  const ctx = canvas.getContext('2d')!;
+  const draw3D = canvas.getContext('webgl2')
+    ? mountReality(canvas, engine, $<HTMLInputElement>('fibers'))
+    : null;
+  if (!draw3D) $<HTMLInputElement>('fibers').disabled = true;
+  const angle = () => (Number($<HTMLInputElement>('angle').value) * Math.PI) / 180;
   const notice = (text: string) => ($('notice').textContent = text);
 
   if (app.loadResult.status === 'ok' && app.loadResult.fromBackup) {
@@ -73,7 +80,7 @@ export function mountDebugPanel(root: HTMLElement, app: App): void {
         'Shoot',
         () => {
           engine.startCharging();
-          engine.shoot({ angle: 0, power: power(), spin: { x: 0, y: 0 } });
+          engine.shoot({ angle: angle(), power: power(), spin: { x: 0, y: 0 } });
         },
       ],
     ],
@@ -214,7 +221,10 @@ export function mountDebugPanel(root: HTMLElement, app: App): void {
     '#7a2a1a',
     '#111',
   ];
-  const draw = () => {
+  const draw = (dt: number) => {
+    if (draw3D) return draw3D(dt, angle(), power());
+    const ctx = canvas.getContext('2d')!;
+
     const table = engine.table;
     ctx.fillStyle = '#0f5132';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -248,8 +258,8 @@ export function mountDebugPanel(root: HTMLElement, app: App): void {
   let last = performance.now();
   const frame = (now: number) => {
     engine.update((now - last) / 1000);
+    draw((now - last) / 1000);
     last = now;
-    draw();
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
