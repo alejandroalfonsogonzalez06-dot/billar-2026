@@ -161,3 +161,5 @@ Si la web se publica bajo una subruta, configura `PUBLIC_BASE_PATH` con las dos 
 - [ ] Todos los sistemas principales están implementados y conectados
 - [ ] El README está completo y actualizado
 - [ ] Los tests pasan en su totalidad
+
+[Motor compartido y sandbox](HANDOFF.md) · Con `pnpm dev`, abre `/` o `/sandbox.html`.
