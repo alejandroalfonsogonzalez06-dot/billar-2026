@@ -46,7 +46,7 @@ Estos puntos salen de leer el código y obligan a tomar decisiones antes de prog
 1. **Solo existe un rack de duelo y es de bola 9.** `createRack` coloca 9 bolas en rombo para `duel` y 15 en triángulo para `run`. No hay forma de pedir un duelo de bola 8, y el Run siempre usa el triángulo aunque `docs/04-reglas-y-diseno.md` dice que los actos 2 y 4 usan la mesa Clásico.
 2. **Las reglas no tienen memoria.** `RulesPort.evaluate()` recibe solo el tiro actual. En bola 8 hay que recordar quién tiene lisas y quién rayadas.
 3. **La CPU no sabe qué bolas puede tocar.** `CpuPort.chooseShot(state, level)` no recibe el grupo asignado ni la bola objetivo, y sin eso no puede tirar legalmente en bola 8 ni en bola 9.
-4. **Una bola que cae de la mesa no genera evento.** La física solo la marca como `potted` en el estado final (`src/reality/game-physics.ts`, línea 97). Las reglas deben detectarla comparando el estado anterior y el posterior.
+4. **Una bola que cae de la mesa no genera evento.** La física solo la marca como `potted` en el estado final (`src/adapters/ignite/game-physics.ts`, línea 97). Las reglas deben detectarla comparando el estado anterior y el posterior.
 5. **El orden de los ids en `ball_collision` no está garantizado.** La blanca puede ser `a` o `b`. La regla del primer contacto debe comprobar los dos.
 6. **El duelo no puntúa.** `evaluateDuelShot` nunca llama a la puntuación, y `ScoreInput` exige un `RunState`, que un duelo no tiene.
 7. **Chaos Clear no puede ganar la ronda.** `RunPort.roundStatus(run, after)` no recibe el desglose de puntuación, así que no puede saber que hubo Chaos Clear.
@@ -125,14 +125,14 @@ Tests de reglas, de la CPU (siempre devuelve un tiro legal) y del motor con las 
 **G1 · Selector de gráficos antes de iniciar partida.** Hoy, al abrir el juego o el sandbox en un equipo modesto, el ordenador puede quedarse colgado o ir a tirones. El objetivo es que la persona elija el nivel gráfico **antes de iniciar una partida** (Nueva run o duelo) y antes de que se cree la escena, para que nunca se cargue más de lo que el equipo aguanta y el juego no lague.
 
 Qué hay hoy (comprobado en el código):
-- **El juego** (`mountReality`, `src/reality/game-view.ts`) fuerza el perfil `Low` y las fibras `Performance`. No se puede elegir y no hay pantalla previa.
-- **El sandbox** arranca por defecto en el perfil `High` (`src/reality/config.ts`, líneas 54-56). El selector de calidad existe, pero está dentro del panel (`src/reality/ui/panels.ts`, línea 310), así que solo se puede usar cuando la escena ya se ha cargado con ese perfil. No se ha medido si esa carga es la que bloquea el equipo.
+- **El juego** (`mountIgnite`, `src/adapters/ignite/game-view.ts`) fuerza el perfil `Low` y las fibras `Performance`. No se puede elegir y no hay pantalla previa.
+- **El sandbox** arranca por defecto en el perfil `High` (`src/ignite/config.ts`, líneas 54-56). El selector de calidad existe, pero está dentro del panel (`src/ignite/ui/panels.ts`, línea 310), así que solo se puede usar cuando la escena ya se ha cargado con ese perfil. No se ha medido si esa carga es la que bloquea el equipo.
 - Los perfiles disponibles son `Low`, `Medium`, `High` y `Ultra`, y las fibras tienen sus presets (`Performance`, `Balanced`, `Extreme` y `Unrestricted`).
 - Existe un `QualityManager` con detección automática por FPS y contador con F3 (`src/render/`), pero pertenece a la vista anterior, que queda fuera de las dos entradas.
 - F8 ya recupera el modo de fibras `Texture Only`.
 
 Qué hay que hacer:
-1. Pantalla o diálogo previo con las opciones (por ejemplo, Bajo, Medio, Alto y Ultra), que se muestra **antes de iniciar la partida** y antes de crear `View` y el mundo. Hoy `mountReality` crea la escena en cuanto se monta, así que habrá que retrasar ese montaje hasta que la persona confirme el nivel.
+1. Pantalla o diálogo previo con las opciones (por ejemplo, Bajo, Medio, Alto y Ultra), que se muestra **antes de iniciar la partida** y antes de crear `View` y el mundo. Hoy `mountIgnite` crea la escena en cuanto se monta, así que habrá que retrasar ese montaje hasta que la persona confirme el nivel.
 2. Preselección segura: **Bajo** por defecto, o un perfil elegido de forma automática con una comprobación ligera (por ejemplo, WebGL 2 disponible y número de núcleos).
 3. Recordar la elección en el almacenamiento local y poder cambiarla desde ajustes. Si el almacenamiento falla, el selector sigue funcionando.
 4. Aplicar el mismo selector al juego y al sandbox, con una única fuente de verdad para los perfiles.
@@ -240,7 +240,7 @@ These come from reading the code and require decisions before coding:
 1. **Only one duel rack exists and it is 9-ball.** `createRack` places 9 balls in a diamond for `duel` and 15 in a triangle for `run`. There is no way to request an 8-ball duel, and Run always uses the triangle although `docs/04-reglas-y-diseno.md` says acts 2 and 4 use the Classic table.
 2. **Rules have no memory.** `RulesPort.evaluate()` receives only the current shot. In 8-ball the game must remember who has solids and who has stripes.
 3. **The CPU does not know which balls it may hit.** `CpuPort.chooseShot(state, level)` receives neither the assigned group nor the target ball, so it cannot shoot legally in 8-ball or 9-ball.
-4. **A ball leaving the table produces no event.** Physics only marks it `potted` in the final state (`src/reality/game-physics.ts`, line 97). Rules must detect it by comparing the before and after states.
+4. **A ball leaving the table produces no event.** Physics only marks it `potted` in the final state (`src/adapters/ignite/game-physics.ts`, line 97). Rules must detect it by comparing the before and after states.
 5. **The id order in `ball_collision` is not guaranteed.** The cue ball can be `a` or `b`. The first-contact rule must check both.
 6. **The duel does not score.** `evaluateDuelShot` never calls scoring, and `ScoreInput` requires a `RunState`, which a duel does not have.
 7. **Chaos Clear cannot win the round.** `RunPort.roundStatus(run, after)` does not receive the score breakdown, so it cannot know a Chaos Clear happened.
@@ -319,14 +319,14 @@ Tests for rules, for the CPU (it always returns a legal shot) and for the engine
 **G1 · Graphics selector before starting a match.** Today, opening the game or the sandbox on a modest computer can freeze it or make it stutter. The goal is for the player to choose the graphics level **before starting a match** (New run or duel) and before the scene is created, so that more is never loaded than the computer can handle and the game does not lag.
 
 What exists today (verified in the code):
-- **The game** (`mountReality`, `src/reality/game-view.ts`) forces the `Low` profile and the `Performance` fibers. It cannot be chosen and there is no screen beforehand.
-- **The sandbox** starts in the `High` profile by default (`src/reality/config.ts`, lines 54-56). A quality selector exists, but it is inside the panel (`src/reality/ui/panels.ts`, line 310), so it can only be used once the scene has already loaded with that profile. It has not been measured whether that load is what freezes the computer.
+- **The game** (`mountIgnite`, `src/adapters/ignite/game-view.ts`) forces the `Low` profile and the `Performance` fibers. It cannot be chosen and there is no screen beforehand.
+- **The sandbox** starts in the `High` profile by default (`src/ignite/config.ts`, lines 54-56). A quality selector exists, but it is inside the panel (`src/ignite/ui/panels.ts`, line 310), so it can only be used once the scene has already loaded with that profile. It has not been measured whether that load is what freezes the computer.
 - The available profiles are `Low`, `Medium`, `High` and `Ultra`, and the fibers have their presets (`Performance`, `Balanced`, `Extreme` and `Unrestricted`).
 - A `QualityManager` with automatic FPS detection and an F3 counter exists (`src/render/`), but it belongs to the earlier view, which is outside both entry points.
 - F8 already restores the `Texture Only` fiber mode.
 
 What to do:
-1. A screen or dialog beforehand with the options (for example Low, Medium, High and Ultra), shown **before starting the match** and before `View` and the world are created. Today `mountReality` creates the scene as soon as it mounts, so that mounting must be delayed until the player confirms the level.
+1. A screen or dialog beforehand with the options (for example Low, Medium, High and Ultra), shown **before starting the match** and before `View` and the world are created. Today `mountIgnite` creates the scene as soon as it mounts, so that mounting must be delayed until the player confirms the level.
 2. A safe preselection: **Low** by default, or a profile chosen automatically with a light check (for example WebGL 2 available and core count).
 3. Remember the choice in local storage and allow changing it from settings. If storage fails, the selector still works.
 4. Apply the same selector to the game and the sandbox, with a single source of truth for the profiles.

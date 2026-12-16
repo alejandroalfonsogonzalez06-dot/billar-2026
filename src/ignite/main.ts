@@ -15,8 +15,8 @@ try {
   const reduced = /swiftshader|llvmpipe|software/i.test(adapter);
   let recovering = false;
   try {
-    recovering = sessionStorage.getItem('billiards-recovery') === 'true';
-    sessionStorage.removeItem('billiards-recovery');
+    recovering = sessionStorage.getItem('ignite-recovery') === 'true';
+    sessionStorage.removeItem('ignite-recovery');
   } catch {
     /* Storage is optional. */
   }
@@ -47,7 +47,7 @@ try {
 } catch (err) {
   const message = document.createElement('div');
   message.id = 'problem';
-  message.textContent = 'Billiards Reality · ' + String(err);
+  message.textContent = 'IGNITE · ' + String(err);
   document.body.append(message);
   console.error(err);
 }
