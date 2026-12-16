@@ -39,6 +39,7 @@ export class GameAudio {
     if (!this.limiter.allow(now)) return;
     switch (f.type) {
       case 'potted':
+      case 'pocket':
         this.tone(140, now, 0.12, 'sine', 0.35);
         this.tone(pentatonicHz(f.step), now + 0.01, 0.38, 'sine', 0.3);
         this.tone(pentatonicHz(f.step) * 2, now + 0.01, 0.2, 'triangle', 0.08);
@@ -48,18 +49,25 @@ export class GameAudio {
         this.tone(pentatonicHz(0), now + 0.12, 0.3, 'triangle', 0.14);
         break;
       case 'scratch':
+      case 'foul':
         this.glide(190, 110, now, 0.28, 0.25);
         break;
       case 'combo':
         this.combo(f.n, now);
         break;
+      case 'chaos':
       case 'cleared':
+        if (f.type === 'chaos') {
+          this.shimmer(now + 0.3, 1.2);
+          this.tone(65.4, now + 0.3, 1.4, 'sine', 0.3);
+        }
         [0, 3, 5, 7].forEach((step, i) =>
           this.tone(pentatonicHz(step), now + 0.3 + i * 0.13, i === 3 ? 0.9 : 0.2, 'sawtooth', 0.1),
         );
         break;
       case 'shot':
-        break; // The physics layer already plays the cue strike.
+      case 'score':
+        break; // The physics layer plays the cue strike; score labels are silent.
     }
   }
 
