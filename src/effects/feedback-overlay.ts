@@ -73,17 +73,17 @@ export class FeedbackOverlay {
           f.step ? `${T.ball(f.ball)} ${T.streak(f.step + 1)}` : T.ball(f.ball),
           at,
           '#ffc94d',
-          20,
+          30,
         );
         if (level !== 'off' && this.flashLimit.allow(this.clock))
           this.flashes.push({ ...at, age: 0 });
         this.burst(at.x, at.y, level === 'full' ? 22 + 8 * f.step : 8, 1.2, 0);
         break;
       case 'almost':
-        if (at) this.label(T.almost, at, '#7fe3ff', 22);
+        if (at) this.label(T.almost, at, '#7fe3ff', 28);
         break;
       case 'scratch':
-        if (at) this.label(T.scratch, at, '#ff8a70', 20);
+        if (at) this.label(T.scratch, at, '#ff8a70', 26);
         break;
       case 'combo': {
         const tier = comboTier(f.n);
@@ -127,7 +127,7 @@ export class FeedbackOverlay {
   }
 
   private label(text: string, at: { x: number; y: number }, color: string, size: number) {
-    this.labels.push({ text, x: at.x, y: at.y, age: 0, life: 1.3, color, size });
+    this.labels.push({ text, x: at.x, y: at.y, age: 0, life: 1.8, color, size });
     if (this.labels.length > 12) this.labels.shift();
   }
 
@@ -227,6 +227,7 @@ export class FeedbackOverlay {
 
   private drawLabels(dt: number) {
     const g = this.g;
+    const width = this.canvas.clientWidth;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.lineJoin = 'round';
@@ -238,14 +239,25 @@ export class FeedbackOverlay {
         continue;
       }
       const t = l.age / l.life;
-      const y = l.y - 24 - 40 * t;
-      g.globalAlpha = t < 0.75 ? 1 : 1 - (t - 0.75) / 0.25;
-      g.font = `700 ${l.size}px 'Helvetica Neue', Arial, sans-serif`;
-      g.lineWidth = 4;
-      g.strokeStyle = 'rgba(11, 26, 18, 0.85)';
-      g.strokeText(l.text, l.x, y);
+      // Pop in slightly, hold still and readable, then drift up and fade.
+      const pop = t < 0.08 ? 0.8 + 2.5 * t : 1;
+      g.font = `800 ${Math.round(l.size * pop)}px 'Helvetica Neue', Arial, sans-serif`;
+      const textWidth = g.measureText(l.text).width;
+      const padX = l.size * 0.45,
+        boxH = l.size * 1.35;
+      const half = textWidth / 2 + padX;
+      const x = Math.min(width - half - 8, Math.max(half + 8, l.x));
+      const y = Math.max(boxH, l.y - 34 - 22 * Math.max(0, t - 0.6));
+      g.globalAlpha = t < 0.8 ? 1 : 1 - (t - 0.8) / 0.2;
+      g.fillStyle = 'rgba(11, 26, 18, 0.82)';
+      g.beginPath();
+      g.roundRect(x - half, y - boxH / 2, half * 2, boxH, boxH / 2);
+      g.fill();
+      g.lineWidth = 2;
+      g.strokeStyle = l.color;
+      g.stroke();
       g.fillStyle = l.color;
-      g.fillText(l.text, l.x, y);
+      g.fillText(l.text, x, y + 1);
     }
     g.globalAlpha = 1;
   }
