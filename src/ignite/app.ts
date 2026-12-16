@@ -1,6 +1,7 @@
 import { World } from './sim/world.ts';
 import { initialShot } from './sim/cue.ts';
 import { Director } from './sim/scenarios.ts';
+import type { Extension } from './extension.ts';
 import { View } from './view/render.ts';
 import { Meter } from './view/metrics.ts';
 import { Sound } from './audio.ts';
@@ -43,6 +44,7 @@ export class App {
   lost = false;
   private verifyAllocation = false;
   replay?: () => void;
+  extension?: Extension;
   ui = new UI(this);
   private animation = 0;
   last = 0;
@@ -133,6 +135,7 @@ export class App {
     this.view.post.cancel();
     this.view.particles.reset();
     this.selected = 0;
+    this.extension?.beforeLoad();
     this.director.load(index);
     this.view.bags.forEach((b) => b.update(true));
     this.replay = undefined;
@@ -158,6 +161,7 @@ export class App {
       );
       return;
     }
+    if (this.extension?.beforeShot() === false) return;
     this.manual();
     this.ui.close();
     this.replay = snapshot(this.w, this.shot);
@@ -230,6 +234,7 @@ export class App {
         this.w.cloth.cost = 0;
         if (!config.paused) this.director.advance(dt * config.rate);
         else this.w.steps = 0;
+        this.extension?.update();
         this.meter.simCPU = performance.now() - start;
       }
       this.view.frame(this.shot, dt);

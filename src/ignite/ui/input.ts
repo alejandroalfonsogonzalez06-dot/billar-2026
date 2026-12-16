@@ -194,9 +194,10 @@ export function input(app: App) {
         '?': 'help',
         t: 'aim',
       };
-      if (actions[k]!) {
+      const command = k === app.extension?.key ? app.extension.id : actions[k];
+      if (command) {
         e.preventDefault();
-        ui.action(actions[k]);
+        ui.action(command);
       }
     }
   });
