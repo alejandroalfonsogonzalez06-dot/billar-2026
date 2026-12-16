@@ -17,6 +17,7 @@
 
 ### Removed / Eliminado
 
+- [2026-12-16-ignite-dead-code](docs/changes/2026-12-16-ignite-dead-code.md) — Se elimina código sin uso en IGNITE y en el motor del juego. / Unused code is removed from IGNITE and the game engine.
 ### Security / Seguridad
 
 ### Performance / Rendimiento

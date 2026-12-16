@@ -150,7 +150,7 @@ const controls = [
   ['Reiniciar escena', 'R'],
   ['Volver', 'Esc'],
 ];
-export const profileKeys = Object.keys(quality) as (keyof typeof quality)[];
+const profileKeys = Object.keys(quality) as (keyof typeof quality)[];
 export const qualityFields = Object.keys(quality.High) as (keyof Quality)[];
 export function panel(id: string, app: App) {
   if (id === 'equipment')

@@ -15,7 +15,6 @@ EN · Billiards physics and 3D graphics engine built on WebGL 2 and Three.js. Po
 | `ui/` | Interfaz del sandbox. | Sandbox interface. |
 | `audio.ts`, `config.ts`, `equipment.ts`, `fiber-settings.ts` | Sonido, perfiles de calidad, equipamiento y ajustes del paño. | Sound, quality profiles, equipment and cloth settings. |
 | `main.ts`, `app.ts` | Aplicación autónoma del sandbox (`/sandbox.html`). | Standalone sandbox application (`/sandbox.html`). |
-| `version.ts` | `IGNITE_VERSION`, la versión del propio motor. | `IGNITE_VERSION`, the engine's own version. |
 
 ## Reglas / Rules
 
