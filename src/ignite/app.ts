@@ -156,7 +156,7 @@ export class App {
   private download() {
     this.saving = false;
     const a = document.createElement('a');
-    a.download = 'IGNITE-' + Date.now() + '.png';
+    a.download = 'Pocket-Chaos-' + Date.now() + '.png';
     a.href = this.view.renderer.domElement.toDataURL();
     a.click();
   }
