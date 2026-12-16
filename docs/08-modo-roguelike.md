@@ -141,6 +141,37 @@ Los nombres son provisionales.
 | 10 | **Par e Impar** | Normal | `pares-impares`, `rebote` | Las **bolas pares se deslizan más** (menos rozamiento) y las **impares rebotan más**. |
 | 11 | **Golpe de Suerte** | Normal | `azar` | Cuantas **más bolas metas**, más probabilidad hay de **ganar la ronda automáticamente**. Es difícil que se active y, cuando lo hace, **se resetea**. |
 
+#### Categorías y precios (propuesta inicial)
+
+La categoría mide la **utilidad** y fija el precio en fichas. Es independiente de la rareza. Una ronda superada da unas 3-8 fichas (§5), así que un comodín de apoyo cuesta más o menos una ronda y uno decisivo, dos o tres. El catálogo está en `src/abilities/jokers.ts`.
+
+| Categoría | Comodín | Precio | Por qué |
+|---|---|---|---|
+| **Decisivos** | Duplicador | 14 | Cada copia es otra ocasión de conseguir tiro extra y además da fichas |
+| | Bola Calavera | 12 | Evita perder la partida entera, pero solo una vez |
+| | Ocho de la Suerte | 10 | La negra se mete en todas las rondas ganadas: se amortiza en tres |
+| **Sólidos** | Doble Blanca | 8 | Más opciones de embocar, pero también más riesgo de falta |
+| | Ocho Libre | 7 | Evita la falta de la negra y da libertad de orden |
+| | Imitador | 6 | Vale tanto como lo que copie, y no se elige |
+| **De apoyo** | Par e Impar | 4 | Cambia los recorridos sin asegurar ninguna bola |
+| | Golpe de Suerte | 4 | Como mucho un 5 % por tiro |
+| | Transmutador | 3 | Efecto al azar. Gana valor con Par e Impar |
+| | Ocho Saltarín | 2 | Solo afecta a una bola |
+
+#### Probarlos en el sandbox
+
+En `sandbox.html`, botón **Comodines** (tecla **J**): se equipan sin pagar y se juega una ronda de 7 bolas. Para que funcionen se han tomado estas decisiones, **pendientes de confirmar por el equipo**:
+
+- **Bola Calavera:** la ronda se repite con la misma mesa y 5 tiradas.
+- **Imitador:** se sortea al empezar cada ronda. Si copia la Bola Calavera, se gasta el que actúa primero.
+- **Transmutador:** el *palo* es lisa o rayada. La bola cambia al otro palo con un número libre y gana un modificador: elástica (rebota más), deslizante (menos rozamiento) o dorada (+1 ficha). La negra no cambia.
+- **Doble Blanca:** las dos blancas salen a la vez con el mismo tiro. Si entra cualquiera, es falta.
+- **Duplicador:** las copias son opcionales y dan 1 ficha. La negra y las copias no se duplican. Como el motor admite 16 bolas, no salen más copias cuando la mesa está llena.
+- **Transmutador y Duplicador** actúan cuando se paran las bolas, para que el resultado no dependa de los fotogramas.
+- **Negra antes de tiempo:** falta, como propone §3.2.
+
+El n.º 6 no está implementado porque su habilidad sigue sin definir.
+
 ### 7.3 Detalles y dudas por comodín
 
 **1. Bola Calavera**
