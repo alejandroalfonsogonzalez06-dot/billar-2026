@@ -47,7 +47,7 @@ export class App {
       config.paused = true;
       this.view.post.cancel();
       try {
-        sessionStorage.setItem('billiards-recovery', 'true');
+        sessionStorage.setItem('ignite-recovery', 'true');
       } catch {
         /* Storage is optional. */
       }
@@ -156,7 +156,7 @@ export class App {
   private download() {
     this.saving = false;
     const a = document.createElement('a');
-    a.download = 'Billiards-Reality-' + Date.now() + '.png';
+    a.download = 'IGNITE-' + Date.now() + '.png';
     a.href = this.view.renderer.domElement.toDataURL();
     a.click();
   }
