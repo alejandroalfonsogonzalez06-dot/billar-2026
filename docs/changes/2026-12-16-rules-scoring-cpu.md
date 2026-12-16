@@ -1,0 +1,22 @@
+- ID: 2026-12-16-rules-scoring-cpu
+- Date: 2026-12-16
+- Human: unknown
+- GitHub: unknown
+- Collaborators: none
+- AI: Codex | OpenAI | GPT-6 | unknown | implementation, tests, and documentation for A2/B1/A4
+- Roles: unknown
+- Type: Added
+- ES: Añade reglas locales de bola 8 con estado persistente, puntuación de Run y CPU basada en simulación IGNITE dentro de un Worker. Incluye migración de snapshots y pruebas unitarias/de navegador.
+- EN: Add local 8-ball rules with persistent state, Run scoring and an IGNITE-simulated CPU in a Web Worker. Include snapshot migration and unit/browser tests.
+- Motivation: Implement the authorized Rules, Scoring and CPU responsibilities while preserving shared-contract ownership and the existing rack boundary.
+- Components: `src/rules`, `src/scoring`, `src/ai`, `src/engine`, `src/storage`, `src/adapters/ignite`, `tests`, and architecture/release documentation.
+- Decisions: Keep shared contracts unchanged; schema 2 migrates schema 1 with unassigned groups; ties in first-contact tick include every contacted ball; Run fouls score zero; break-eight awaits a rule decision; fallback labels do not imply legality.
+- Tests: `pnpm test`; `pnpm typecheck`; `pnpm lint`; `pnpm format:check`; `pnpm build`; `pnpm test:browser`; `pnpm test:browser:production`.
+- Results: `pnpm test` passed (20 files, 173 tests); `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, and `pnpm build` passed. `pnpm test:browser` passed (3 tests) and `pnpm test:browser:production` passed (3 tests), exercising the real Worker and IGNITE simulation. Production build reports the existing large audio chunk warning.
+- Limitations: No 15-ball eight-ball rack or table variant is supplied by A1, so a complete 8-ball duel cannot yet be wired into the existing duel entry point. Run mode integration is limited by the external B2 Run implementation. Human owner and GitHub identity are unknown and must be assigned before merge.
+- Breaking: none
+- SemVer: minor
+- Commits: git
+- PR: github
+- References: `docs/05-arquitectura-y-contratos.md`, `docs/ai-worker.md`, `docs/06-decisiones.md`
+- Origin: none

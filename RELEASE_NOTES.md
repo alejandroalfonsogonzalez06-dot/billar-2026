@@ -4,6 +4,7 @@
 
 ### Added / Añadido
 
+- [2026-12-16-rules-scoring-cpu](docs/changes/2026-12-16-rules-scoring-cpu.md) — Se añaden reglas locales de bola 8, puntuación de Run y CPU basada en IGNITE con Worker; la integración de duelo espera la variante/rack de A1. / Add local 8-ball rules, Run scoring and an IGNITE-backed CPU Worker; duel integration awaits A1's table variant and rack.
 - [2026-12-15-reality](docs/changes/2026-12-15-reality.md) — El juego y el sandbox comparten la física y los gráficos 3D de Billiards Reality. / The game and sandbox share Billiards Reality physics and 3D graphics.
 
 ### Changed / Modificado

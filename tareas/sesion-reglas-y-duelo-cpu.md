@@ -401,3 +401,25 @@ They must be closed in phase 0 and recorded in `docs/06-decisiones.md`:
 ## Out of scope for this session
 
 Shop, cards, amulets, special balls, bosses (Guardian, The Banker, Blackout and Chaos), boss duels with 6 shots per player, Chips and cosmetics, and any multiplayer between people. The code of this session must leave room for them but not implement them.
+
+## Estado de implementación del grupo 3 · 2026-12-16
+
+### A2 · Rules
+
+- **Implementado y probado localmente:** evaluador puro de bola 8; grupos persistidos en `EngineSnapshot`; asignación solo después de una embocada legal; faltas, bola en mano, cambios de turno y ganadores; simultaneidad de primer contacto resuelta por tick mínimo, considerando todos los contactos de ese tick; migración de guardado schema 1 → 2.
+- **Pendiente por dependencia externa:** A1 debe proporcionar rack de 15 bolas y variante seleccionable. No se conectó el evaluador de bola 8 al rack actual de nueve bolas. La bola 8 en el saque queda pausada como decisión pendiente, sin derrota automática ni interfaz para resolverla todavía.
+
+### B1 · Scoring
+
+- **Implementado y probado localmente:** puntos por bola/bandas, orden estable por tick e ID, racha/factor de orden, múltiplo N, Chaos Clear, redondeo final, desglose detallado y campos de multiplicadores futuros vacíos. En Run, un tiro con falta concede cero puntos y reinicia racha.
+- La composición real con rondas y economía requiere B2. El modelo no altera puntuación de duelo ni aplica poderes futuros.
+
+### A4 · CPU y Worker
+
+- **Implementado y probado en navegador:** candidatos geométricos filtrados por obstáculos, simulaciones completas con IGNITE, evaluación con Rules, seed reproducible, niveles de error, bola en mano mediante `PhysicsPort.placeCueBall`, mensajes tipados, límite ≤2 s y recuperación etiquetada como `executable` cuando no existe resultado simulado. Si no puede construirse acción ejecutable, se devuelve error controlado.
+- `pnpm test:browser` y `pnpm test:browser:production`: 3/3 pruebas en cada configuración; incluyen Worker real, simulación física y Three.js, latido de UI, mensaje inválido y terminación tras timeout.
+- **Pendiente por A1:** composición jugable del duelo de bola 8; el rack/variante de mesa todavía no existe en el contrato actual.
+
+### Validación observada
+
+El 2026-12-16: `pnpm test` (20 archivos, 173 pruebas), `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm build`, `pnpm test:browser` y `pnpm test:browser:production` pasaron. El build imprime una advertencia de chunk de audio mayor de 500 kB. Los servidores Vite de las validaciones anteriores siguen activos en los procesos de esta sesión; no se terminaron.

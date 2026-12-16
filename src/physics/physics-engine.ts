@@ -127,6 +127,41 @@ export class PhysicsEngine implements PhysicsPort {
     return { events, finalState: next };
   }
 
+  /** Places the cue ball if it fits within the table and clears all balls and pockets. */
+  placeCueBall(state: PhysicsState, pos: Vec2): PhysicsState {
+    validateState(state);
+    if (!Number.isFinite(pos.x) || !Number.isFinite(pos.z))
+      throw new Error('Invalid cue-ball position');
+    const { width, height, ballRadius } = state.table;
+    if (Math.abs(pos.x) > width / 2 - ballRadius || Math.abs(pos.z) > height / 2 - ballRadius)
+      throw new Error('Cue-ball position is outside the table');
+    if (
+      state.table.pockets.some(
+        (pocket) =>
+          Math.hypot(pos.x - pocket.center.x, pos.z - pocket.center.z) < pocket.radius + ballRadius,
+      )
+    )
+      throw new Error('Cue-ball position overlaps a pocket');
+    if (
+      state.balls.some(
+        (ball) =>
+          ball.id !== 0 &&
+          !ball.potted &&
+          Math.hypot(pos.x - ball.pos.x, pos.z - ball.pos.z) < ballRadius * 2,
+      )
+    )
+      throw new Error('Cue-ball position overlaps another ball');
+    const next = clonePhysicsState(state);
+    const cue = next.balls.find((ball) => ball.id === 0);
+    if (!cue) throw new Error('Physics state is missing the cue ball (id 0).');
+    cue.pos = { ...pos };
+    cue.v = { x: 0, z: 0 };
+    cue.r = { x: 0, z: 0 };
+    cue.sw = 0;
+    cue.potted = false;
+    return next;
+  }
+
   /** Advances one fixed tick and returns a detached state plus any events from that tick. */
   step(state: PhysicsState): PhysicsStepResult {
     validateState(state);

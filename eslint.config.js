@@ -38,7 +38,14 @@ const IGNITE_INDEPENDENCE = {
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'dev-dist/**', 'coverage/**', 'node_modules/**', 'backend/**'],
+    ignores: [
+      'dist/**',
+      'dev-dist/**',
+      '.worker-test-dist/**',
+      'coverage/**',
+      'node_modules/**',
+      'backend/**',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

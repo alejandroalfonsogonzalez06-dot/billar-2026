@@ -236,4 +236,31 @@ export class DemoPhysics implements PhysicsPort {
     next.tick = state.tick + endTick;
     return { events, finalState: next, trajectory: recorder.finish() };
   }
+
+  placeCueBall(state: PhysicsState, pos: { x: number; z: number }): PhysicsState {
+    const radius = state.table.ballRadius;
+    if (
+      Math.abs(pos.x) > state.table.width / 2 - radius ||
+      Math.abs(pos.z) > state.table.height / 2 - radius
+    )
+      throw new Error('Cue-ball position is outside the table');
+    if (
+      state.balls.some(
+        (ball) =>
+          ball.id !== 0 &&
+          !ball.potted &&
+          Math.hypot(ball.pos.x - pos.x, ball.pos.z - pos.z) < radius * 2,
+      )
+    )
+      throw new Error('Cue-ball position overlaps another ball');
+    const next = structuredClone(state);
+    const cue = next.balls.find((ball) => ball.id === 0);
+    if (!cue) throw new Error('Cue ball missing');
+    cue.pos = { ...pos };
+    cue.potted = false;
+    cue.v = { x: 0, z: 0 };
+    cue.r = { x: 0, z: 0 };
+    cue.sw = 0;
+    return next;
+  }
 }
