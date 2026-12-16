@@ -5,6 +5,7 @@
 ### Added / Añadido
 
 - [2026-12-15-reality](docs/changes/2026-12-15-reality.md) — El juego y el sandbox comparten la física y los gráficos 3D de Billiards Reality. / The game and sandbox share Billiards Reality physics and 3D graphics.
+- [2026-12-16-sandbox-feedback](docs/changes/2026-12-16-sandbox-feedback.md) — En el sandbox, meter bolas, rozar la tronera, hacer combos y vaciar la mesa tienen sonido, destellos, textos flotantes y confeti. / In the sandbox, potting balls, touching the pocket lip, combos and clearing the table have sound, flashes, floating labels and confetti.
 
 ### Changed / Modificado
 
