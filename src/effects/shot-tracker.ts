@@ -4,6 +4,7 @@
  * Pure TypeScript: it only reads plain contact records, so it can be tested in Node and
  * later fed from the game bus as well. It never changes the simulation.
  */
+import type { FoulType } from '@shared';
 
 export type ContactKind = 'cue' | 'ball' | 'rail' | 'lip' | 'net' | 'drop' | 'floor' | 'bed';
 
@@ -32,6 +33,19 @@ export type Feedback =
       multiplier: number;
     }
   | { type: 'scratch'; pocket: number }
+  /** Game only: the ball has dropped (ring, sparks, note); its score label comes later. */
+  | { type: 'pocket'; ball: number; pocket: number; step: number }
+  /** Game only: real score from `score_computed`, shown at the ball's pocket. */
+  | {
+      type: 'score';
+      ball: number;
+      pocket: number;
+      step: number;
+      points: number;
+      multiplier: number;
+    }
+  | { type: 'foul'; foul: FoulType }
+  | { type: 'chaos' }
   | { type: 'almost'; ball: number; pocket: number }
   | { type: 'combo'; n: number }
   | { type: 'cleared' };

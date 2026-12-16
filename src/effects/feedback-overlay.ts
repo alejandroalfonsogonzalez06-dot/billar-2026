@@ -75,6 +75,18 @@ export class FeedbackOverlay {
     private readonly project: Projector,
     private readonly level: () => EffectLevel,
     private readonly reducedMotion: () => boolean,
+    /** Screen area the banner, combo text and confetti are centred on (default: window). */
+    private readonly area: () => {
+      left: number;
+      top: number;
+      width: number;
+      height: number;
+    } = () => ({
+      left: 0,
+      top: 0,
+      width: innerWidth,
+      height: innerHeight,
+    }),
   ) {
     Object.assign(this.canvas.style, {
       position: 'fixed',
@@ -88,34 +100,21 @@ export class FeedbackOverlay {
   }
 
   show(f: Feedback): void {
-    const w = this.canvas.clientWidth,
-      h = this.canvas.clientHeight;
+    const a = this.area();
+    const cx = a.left + a.width / 2;
     const at = 'pocket' in f ? this.project(f.pocket) : null;
     switch (f.type) {
-      case 'potted': {
+      case 'potted':
         if (!at) return;
-        const style = streakStyle(f.step + 1);
-        this.ring(at, style.color);
-        this.sparks(at, sparkCount(f.step + 1), style.color);
-        const slot = this.labels.filter(
-          (l) => l.kind === 'score' && l.pocket === f.pocket && this.now - l.born < LABEL_MS,
-        ).length;
-        const score = this.add('score', `+${f.points}`, at.x, at.y - 30, style, f.pocket);
-        score.y -= stackOffset(slot, style.size);
-        if (f.multiplier > 1) {
-          const m = this.add(
-            'multiplier',
-            T.streak(f.multiplier),
-            at.x,
-            score.y,
-            { size: Math.round(style.size * 0.8), color: MULTIPLIER_COLOR },
-            f.pocket,
-          );
-          m.born += MULTIPLIER_DELAY_MS;
-          m.parent = score;
-        }
+        this.pocketHit(at, f.step);
+        this.score(at, f.pocket, f.step, f.points, f.multiplier);
         break;
-      }
+      case 'pocket':
+        if (at) this.pocketHit(at, f.step);
+        break;
+      case 'score':
+        if (at) this.score(at, f.pocket, f.step, f.points, f.multiplier);
+        break;
       case 'almost':
         if (at)
           this.add(
@@ -129,28 +128,79 @@ export class FeedbackOverlay {
           );
         break;
       case 'scratch':
-        this.add('banner', T.scratch, w / 2, 118, { size: 26, color: FOUL_COLOR }, -1, 1600);
+      case 'foul':
+        this.add(
+          'banner',
+          f.type === 'foul' ? T.foul[f.foul] : T.scratch,
+          cx,
+          a.top + Math.min(118, a.height * 0.15),
+          { size: 26, color: FOUL_COLOR },
+          -1,
+          1600,
+        );
         break;
       case 'combo': {
         const tier = comboTier(f.n);
+        const y = a.top + a.height * 0.3;
         this.add(
           'center',
           T.combo(f.n),
-          w / 2,
-          h * 0.3,
+          cx,
+          y,
           { size: 34 + 6 * tier, color: '#ffc94d' },
           -1,
           1400,
         );
-        if (this.particlesOn()) this.burst(w / 2, h * 0.3, 40 * tier);
+        if (this.particlesOn()) this.burst(cx, y, 40 * tier);
         break;
       }
       case 'cleared':
-        this.add('center', T.cleared, w / 2, h * 0.42, { size: 42, color: '#6fdc8c' }, -1, 1800);
-        if (this.particlesOn()) this.confetti(this.level() === 'full' ? 260 : 60, w);
+      case 'chaos': {
+        const chaos = f.type === 'chaos';
+        const text = chaos ? T.chaos : T.cleared;
+        const style = chaos ? { size: 52, color: '#ff9a3c' } : { size: 42, color: '#6fdc8c' };
+        this.add('center', text, cx, a.top + a.height * 0.42, style, -1, chaos ? 2400 : 1800);
+        if (this.particlesOn())
+          this.confetti(this.level() === 'full' ? (chaos ? 400 : 260) : 60, a);
         break;
+      }
       case 'shot':
         break;
+    }
+  }
+
+  /** Ring and sparks at the pocket the moment a ball drops. */
+  private pocketHit(at: { x: number; y: number }, step: number) {
+    const style = streakStyle(step + 1);
+    this.ring(at, style.color);
+    this.sparks(at, sparkCount(step + 1), style.color);
+  }
+
+  /** +N rising from the pocket, stacked above earlier ones, with a delayed ×M. */
+  private score(
+    at: { x: number; y: number },
+    pocket: number,
+    step: number,
+    points: number,
+    multiplier: number,
+  ) {
+    const style = streakStyle(step + 1);
+    const slot = this.labels.filter(
+      (l) => l.kind === 'score' && l.pocket === pocket && this.now - l.born < LABEL_MS,
+    ).length;
+    const score = this.add('score', `+${points}`, at.x, at.y - 30, style, pocket);
+    score.y -= stackOffset(slot, style.size);
+    if (multiplier > 1) {
+      const m = this.add(
+        'multiplier',
+        T.streak(multiplier),
+        at.x,
+        score.y,
+        { size: Math.round(style.size * 0.8), color: MULTIPLIER_COLOR },
+        pocket,
+      );
+      m.born += MULTIPLIER_DELAY_MS;
+      m.parent = score;
     }
   }
 
@@ -240,11 +290,11 @@ export class FeedbackOverlay {
     }
   }
 
-  private confetti(count: number, width: number) {
+  private confetti(count: number, a: { left: number; top: number; width: number }) {
     for (let i = 0; i < count; i++)
       this.spawn(
-        Math.random() * width,
-        -20 - Math.random() * 200,
+        a.left + Math.random() * a.width,
+        a.top - 20 - Math.random() * 200,
         (Math.random() - 0.5) * 80,
         60 + Math.random() * 120,
         3 + Math.random() * 1.5,
