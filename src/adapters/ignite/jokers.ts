@@ -173,22 +173,18 @@ export class JokerTable implements Extension {
     });
     this.chips += out.chips;
     this.luck = round.luck;
-    if (out.savedBy) {
-      this.equipped = this.equipped.filter((id) => id !== out.savedBy);
-      this.layOut();
-    } else {
-      for (const id of fallen)
-        if (!this.isCue(id) && !round.balls.has(id)) w.balls[id]!.active = false;
-      for (const slot of out.respot) this.spot(slot, X / 2, 0);
-      for (const { slot, from } of out.spawned) {
-        const { x, z } = w.balls[from]!.p;
-        this.spot(slot, x, z);
-      }
-      if (round.status === 'playing')
-        for (const b of w.balls)
-          if (this.isCue(b.id) && (b.bag >= 0 || !onTable(b))) this.spot(b.id, HEAD, 0);
-      this.paint();
+    if (out.savedBy) this.equipped = this.equipped.filter((id) => id !== out.savedBy);
+    for (const id of fallen)
+      if (!this.isCue(id) && !round.balls.has(id)) w.balls[id]!.active = false;
+    for (const slot of out.respot) this.spot(slot, X / 2, 0);
+    for (const { slot, from } of out.spawned) {
+      const { x, z } = w.balls[from]!.p;
+      this.spot(slot, x, z);
     }
+    if (round.status === 'playing')
+      for (const b of w.balls)
+        if (this.isCue(b.id) && (b.bag >= 0 || !onTable(b))) this.spot(b.id, HEAD, 0);
+    this.paint();
     view.post.cancel();
     this.hud?.show(this, this.describe(out));
     this.app.ui.sync();
@@ -198,7 +194,7 @@ export class JokerTable implements Extension {
     const { w, shot } = this.app,
       round = this.round!;
     w.reset();
-    // The same seed always gives the same table, also when the round is repeated.
+    // The same seed always gives the same table.
     const next = seeded('table:' + this.seed);
     w.place(0, HEAD, 0);
     if (round.twinSlot !== null) {
@@ -238,11 +234,11 @@ export class JokerTable implements Extension {
 
   private describe(out: ShotOutcome): HudResult {
     const extra = out.chips ? ' +' + out.chips + (out.chips === 1 ? ' ficha.' : ' fichas.') : '';
+    if (out.savedBy)
+      return { text: jokerById(out.savedBy).name + ' te salva. Ronda superada.' + extra };
     if (out.status === 'won')
       return { text: (out.lucky ? '¡Golpe de Suerte! ' : '') + 'Ronda superada.' + extra };
     if (out.status === 'lost') return { text: 'Ronda perdida.' + extra };
-    if (out.savedBy)
-      return { text: jokerById(out.savedBy).name + ' te salva. Repites la ronda.' + extra };
     const foul = {
       scratch: 'Falta: ha caído una blanca.',
       off_table: 'Falta: bola fuera de la mesa.',

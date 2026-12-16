@@ -59,14 +59,13 @@ describe('round without jokers', () => {
 });
 
 describe('jokers', () => {
-  it('Bola Calavera repeats the round once', () => {
+  it('Bola Calavera wins the round when the last turn is lost', () => {
     const r = round(['bola-calavera']);
-    r.endShot(shot({ potted: [plain(r)[0]!] }));
-    for (let i = 0; i < 4; i++) r.endShot(shot());
-    expect(r.endShot(shot())).toMatchObject({ status: 'playing', savedBy: 'bola-calavera' });
-    expect([r.shotsLeft, r.remaining.length]).toEqual([5, 5]);
-    for (let i = 0; i < 4; i++) r.endShot(shot());
-    expect(r.endShot(shot()).status).toBe('lost');
+    for (let i = 0; i < 4; i++)
+      expect(r.endShot(shot())).toMatchObject({ status: 'playing', savedBy: null });
+    expect(r.endShot(shot())).toMatchObject({ status: 'won', savedBy: 'bola-calavera' });
+    expect(r.remaining).toHaveLength(5);
+    expect(() => r.endShot(shot())).toThrow();
   });
   it('Imitador copies another joker and does nothing alone', () => {
     const r = round(['imitador', 'ocho-de-la-suerte']);
@@ -74,10 +73,13 @@ describe('jokers', () => {
     expect(r.endShot(shot({ potted: [...plain(r), 8] })).chips).toBe(8);
     expect(round(['imitador']).copied).toBeNull();
   });
-  it('Imitador and Bola Calavera are spent one at a time', () => {
-    const r = round(['imitador', 'bola-calavera']);
-    const saved = Array.from({ length: 10 }, () => r.endShot(shot()).savedBy).filter(Boolean);
-    expect(saved).toEqual(['imitador', 'bola-calavera']);
+  it('Imitador and Bola Calavera spend only the first one equipped', () => {
+    const lose = (ids: string[]) => {
+      const r = round(ids);
+      return Array.from({ length: 5 }, () => r.endShot(shot())).at(-1)!.savedBy;
+    };
+    expect(lose(['imitador', 'bola-calavera'])).toBe('imitador');
+    expect(lose(['bola-calavera', 'imitador'])).toBe('bola-calavera');
   });
   it('Ocho Libre allows an early black ball and Ocho de la Suerte pays it once', () => {
     const r = round(['ocho-libre', 'ocho-de-la-suerte']);

@@ -50,7 +50,7 @@ export interface ShotOutcome {
   transformed: number[];
   /** Golpe de Suerte won the round. */
   lucky: boolean;
-  /** ID of the joker spent to repeat the round. The table must be laid out again. */
+  /** ID of the joker spent to win a round that was lost. */
   savedBy: string | null;
 }
 
@@ -67,7 +67,6 @@ export interface RoundOptions {
 interface Source {
   joker: Joker;
   effects: readonly JokerEffect[];
-  spent: boolean;
 }
 type EffectOf<K extends JokerEffect['do']> = Extract<JokerEffect, { do: K }>;
 
@@ -102,7 +101,6 @@ export class JokerRound {
     this.sources = equipped.map((joker) => ({
       joker,
       effects: copyable.includes(joker) ? joker.effects : (target?.effects ?? []),
-      spent: false,
     }));
 
     this.layOut();
@@ -181,27 +179,17 @@ export class JokerRound {
       out.lucky = true;
       this.status = 'won';
     } else if (!out.extraShot && --this.shotsLeft === 0) {
-      const saver = this.sources.find(
-        (s) => !s.spent && s.effects.some((e) => e.do === 'saveRound'),
-      );
-      if (!saver) this.status = 'lost';
-      else {
-        saver.spent = true;
-        out.savedBy = saver.joker.id;
-        out.respot = [];
-        this.shotsLeft = SHOTS_PER_ROUND;
-        this.layOut();
-      }
+      const saver = this.sources.find((s) => s.effects.some((e) => e.do === 'saveRound'));
+      out.savedBy = saver?.joker.id ?? null;
+      this.status = saver ? 'won' : 'lost';
     }
-    if (this.status === 'playing' && !out.savedBy) this.applyHits(shot.hit, out);
+    if (this.status === 'playing') this.applyHits(shot.hit, out);
     out.status = this.status;
     return out;
   }
 
   private effects<K extends JokerEffect['do']>(kind: K): EffectOf<K>[] {
-    return this.sources.flatMap((s) =>
-      s.spent ? [] : s.effects.filter((e): e is EffectOf<K> => e.do === kind),
-    );
+    return this.sources.flatMap((s) => s.effects.filter((e): e is EffectOf<K> => e.do === kind));
   }
 
   private pick<T>(items: readonly T[]): T {

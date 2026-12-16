@@ -11,7 +11,7 @@ export type Tier = 'key' | 'solid' | 'minor';
 export type BallGroup = 'eight' | 'even' | 'odd';
 
 export type JokerEffect =
-  /** Repeats a lost round instead of ending the run. The joker is spent. */
+  /** Wins a round that was going to be lost. The joker is spent. */
   | { do: 'saveRound' }
   /** Takes the effects of another equipped joker, drawn with the seed every round. */
   | { do: 'copyJoker' }
@@ -60,7 +60,7 @@ export const jokers: readonly Joker[] = [
   {
     id: 'bola-calavera',
     name: 'Bola Calavera',
-    text: 'Si pierdes la ronda, la repites. Se gasta al usarse.',
+    text: 'Si vas a perder la ronda, la ganas. Se gasta al usarse.',
     rarity: 'normal',
     tier: 'key',
     price: 12,

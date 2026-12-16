@@ -160,10 +160,10 @@ La categoría mide la **utilidad** y fija el precio en fichas. Es independiente 
 
 #### Probarlos en el sandbox
 
-En `sandbox.html`, botón **Comodines** (tecla **J**): se equipan sin pagar y se juega una ronda de 7 bolas. Para que funcionen se han tomado estas decisiones, **pendientes de confirmar por el equipo**:
+En `sandbox.html`, botón **Comodines** (tecla **J**): se equipan sin pagar y se juega una ronda de 7 bolas. Para que funcionen se han tomado estas decisiones, confirmadas por el autor del diseño y **pendientes de aprobar por el equipo**:
 
-- **Bola Calavera:** la ronda se repite con la misma mesa y 5 tiradas.
-- **Imitador:** se sortea al empezar cada ronda. Si copia la Bola Calavera, se gasta el que actúa primero.
+- **Bola Calavera:** si vas a perder la ronda, la ganas directamente y el comodín se gasta.
+- **Imitador:** se sortea al empezar cada ronda. Si copia la Bola Calavera, cada derrota gasta solo uno, primero el que se equipó antes.
 - **Transmutador:** el *palo* es lisa o rayada. La bola cambia al otro palo con un número libre y gana un modificador: elástica (rebota más), deslizante (menos rozamiento) o dorada (+1 ficha). La negra no cambia.
 - **Doble Blanca:** las dos blancas salen a la vez con el mismo tiro. Si entra cualquiera, es falta.
 - **Duplicador:** las copias son opcionales y dan 1 ficha. La negra y las copias no se duplican. Como el motor admite 16 bolas, no salen más copias cuando la mesa está llena.
@@ -174,9 +174,12 @@ El n.º 6 no está implementado porque su habilidad sigue sin definir.
 
 ### 7.3 Detalles y dudas por comodín
 
+Las decisiones de «Probarlos en el sandbox» (§7.2) responden a varias de estas dudas y prevalecen sobre ellas.
+
 **1. Bola Calavera**
 - ✅ Decidido: **se gasta** tras salvar al jugador una vez.
-- Por decidir: si la ronda perdida se repite o se da por superada, y si se cobran fichas.
+- ✅ Decidido: la ronda se da por **superada** directamente.
+- Por decidir: si se cobran las fichas de la ronda.
 
 **2. Imitador**
 - El sorteo usa la **semilla**, así que la misma partida copia siempre lo mismo.
