@@ -3,7 +3,6 @@
  * TODO(group 6): move them to the localization system when it exists.
  */
 export const FEEDBACK_TEXTS = {
-  ball: (n: number) => `Bola ${n}`,
   streak: (n: number) => `×${n}`,
   almost: '¡Casi!',
   scratch: '⚠ Blanca dentro',

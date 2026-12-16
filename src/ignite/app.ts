@@ -36,6 +36,7 @@ export class App {
     document.body,
     (i) => this.pocketOnScreen(i),
     () => this.effectLevel(),
+    () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   selected = 0;
   moving = false;
@@ -102,8 +103,7 @@ export class App {
     }
   }
   effectLevel(): EffectLevel {
-    if (config.particles <= 0) return 'off';
-    return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'low' : 'full';
+    return config.particles <= 0 ? 'off' : 'full';
   }
   pocketOnScreen(i: number) {
     const q = pockets[i];

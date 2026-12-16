@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALMOST_WINDOW, ShotTracker } from '../../src/effects/shot-tracker';
+import { ALMOST_WINDOW, ShotTracker, previewBallPoints } from '../../src/effects/shot-tracker';
 
 const cue = { kind: 'cue' as const, id: 0, time: 0 };
 const drop = (id: number, pocket: number, time: number) => ({
@@ -13,8 +13,39 @@ describe('ShotTracker', () => {
   it('climbs one step per object ball potted in the same shot', () => {
     const t = new ShotTracker();
     expect(t.contact(cue, 0.8)).toEqual([{ type: 'shot', power: 0.8 }]);
-    expect(t.contact(drop(3, 1, 0.5))).toEqual([{ type: 'potted', ball: 3, pocket: 1, step: 0 }]);
-    expect(t.contact(drop(5, 4, 0.9))).toEqual([{ type: 'potted', ball: 5, pocket: 4, step: 1 }]);
+    expect(t.contact(drop(3, 1, 0.5))).toEqual([
+      { type: 'potted', ball: 3, pocket: 1, step: 0, points: 100, multiplier: 1 },
+    ]);
+    expect(t.contact(drop(5, 4, 0.9))).toEqual([
+      { type: 'potted', ball: 5, pocket: 4, step: 1, points: 100, multiplier: 2 },
+    ]);
+  });
+
+  it('adds 25 per cushion and +0.2 per ball that continues the number streak', () => {
+    const t = new ShotTracker();
+    t.contact(cue);
+    t.contact({ kind: 'rail', id: 2, time: 0.2 });
+    t.contact({ kind: 'rail', id: 2, time: 0.3 });
+    expect(t.contact(drop(1, 0, 0.4))[0]).toMatchObject({ points: 100 });
+    expect(t.contact(drop(2, 1, 0.6))[0]).toMatchObject({ points: 180, multiplier: 2 });
+    t.update(1, true, 5);
+    t.contact({ ...cue, time: 2 });
+    expect(t.contact(drop(3, 2, 2.5))[0]).toMatchObject({ points: 140, multiplier: 1 });
+  });
+
+  it('breaks the number streak on a scratch', () => {
+    const t = new ShotTracker();
+    t.contact(cue);
+    t.contact(drop(1, 0, 0.4));
+    t.contact(drop(0, 1, 0.5));
+    t.update(1, true, 5);
+    t.contact({ ...cue, time: 2 });
+    expect(t.contact(drop(2, 2, 2.5))[0]).toMatchObject({ points: 100 });
+  });
+
+  it('caps cushions at four in the preview score', () => {
+    expect(previewBallPoints(9, 0)).toBe(200);
+    expect(previewBallPoints(2, 2)).toBe(210);
   });
 
   it('ignores a second drop of the same ball and repeated cue contacts', () => {
