@@ -49,7 +49,7 @@ try {
 } catch (err) {
   const message = document.createElement('div');
   message.id = 'problem';
-  message.textContent = 'IGNITE · ' + String(err);
+  message.textContent = 'Pocket Chaos · ' + String(err);
   document.body.append(message);
   console.error(err);
 }

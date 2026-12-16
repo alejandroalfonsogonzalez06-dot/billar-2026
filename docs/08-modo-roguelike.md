@@ -160,7 +160,7 @@ La categoría mide la **utilidad** y fija el precio en fichas. Es independiente 
 
 #### Probarlos en el sandbox
 
-En `sandbox.html`, botón **Comodines** (tecla **J**): se equipan sin pagar y se juega una ronda de 7 bolas. Para que funcionen se han tomado estas decisiones, confirmadas por el autor del diseño y **pendientes de aprobar por el equipo**:
+En la página principal (`/`), botón **Comodines** (tecla **J**): se equipan sin pagar y se juega una ronda de 7 bolas. Para que funcionen se han tomado estas decisiones, confirmadas por el autor del diseño y **pendientes de aprobar por el equipo**:
 
 - **Bola Calavera:** si vas a perder la ronda, la ganas directamente y el comodín se gasta.
 - **Imitador:** se sortea al empezar cada ronda. Si copia la Bola Calavera, cada derrota gasta solo uno, primero el que se equipó antes.

@@ -10,6 +10,8 @@
 
 ### Changed / Modificado
 
+- [2026-12-16-dist-sandbox-oficial](docs/changes/2026-12-16-dist-sandbox-oficial.md) — La distribución compilada abre directamente la mesa de Pocket Chaos con los comodines y los efectos, y el panel de desarrollo queda en debug.html. / The compiled distribution opens the Pocket Chaos table directly with the jokers and effects, and the development panel stays in debug.html.
+- [2026-12-16-sandbox-oficial](docs/changes/2026-12-16-sandbox-oficial.md) — Al abrir la URL se entra directamente en la mesa de IGNITE, que ahora se llama Pocket Chaos, y el panel de desarrollo pasa a debug.html. / Opening the URL goes straight into the IGNITE table, now named Pocket Chaos, and the development panel moves to debug.html.
 - [2026-12-16-ignite-saneamiento](docs/changes/2026-12-16-ignite-saneamiento.md) — El motor de Billiards Reality pasa a llamarse IGNITE, queda autocontenido en src/ignite y se conecta al juego solo desde src/adapters/ignite. / The Billiards Reality engine is renamed IGNITE, kept self-contained in src/ignite and connected to the game only from src/adapters/ignite.
 - [2026-12-16-dist-jokers](docs/changes/2026-12-16-dist-jokers.md) — La distribución compilada incluye los comodines, los efectos del sandbox y el motor IGNITE. / The compiled distribution includes the jokers, the sandbox effects and the IGNITE engine.
 - [2026-12-15-compiled-dist](docs/changes/2026-12-15-compiled-dist.md) — La distribución incluye el juego y el sandbox listos para servir por HTTP. / The distribution includes the game and sandbox ready to serve over HTTP.

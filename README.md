@@ -92,7 +92,7 @@ Cómo se conecta cada grupo con el motor: [docs/motor-y-guardado.md](docs/motor-
 
         node server.js
 
-   Abre <http://localhost:5173> para ver el panel de desarrollo o <http://localhost:5173/sandbox.html> para probar el motor IGNITE. Usa la URL que aparece en la terminal si el puerto cambia.
+   Abre <http://localhost:5173> para entrar directamente en Pocket Chaos o <http://localhost:5173/debug.html> para ver el panel de desarrollo. Usa la URL que aparece en la terminal si el puerto cambia.
 
 El servidor de cuentas (Django) es opcional y solo hace falta para probar el inicio de sesión: [backend/README.md](backend/README.md).
 
@@ -159,4 +159,4 @@ La [distribución portable](docs/compiled-dist.md) funciona en raíz y subdirect
 - [ ] El README está completo y actualizado
 - [ ] Los tests pasan en su totalidad
 
-[Motor compartido y sandbox](HANDOFF.md) · Con `pnpm dev`, abre `/` o `/sandbox.html`.
+[Motor compartido y sandbox](HANDOFF.md) · Con `pnpm dev`, abre `/` o `/debug.html`.
