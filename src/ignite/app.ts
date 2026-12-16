@@ -15,6 +15,7 @@ import { config } from './config.ts';
 import { snapshot } from './sim/replay.ts';
 import { UI } from './ui/interface.ts';
 import { input } from './ui/input.ts';
+import type { Extension } from './extension.ts';
 
 export class App {
   w = new World();
@@ -28,6 +29,7 @@ export class App {
   lost = false;
   private verifyAllocation = false;
   replay?: () => void;
+  extension?: Extension;
   ui = new UI(this);
   private animation = 0;
   last = 0;
@@ -80,6 +82,7 @@ export class App {
     this.ui.notice('Performance · textura sin geometría. Se conserva el estado de la mesa.', 4600);
   }
   load(index: number) {
+    this.extension?.beforeLoad();
     this.view.post.cancel();
     this.view.particles.reset();
     this.selected = 0;
@@ -108,6 +111,7 @@ export class App {
       );
       return;
     }
+    if (this.extension?.beforeShot() === false) return;
     this.manual();
     this.ui.close();
     this.replay = snapshot(this.w, this.shot);
@@ -178,6 +182,7 @@ export class App {
         this.w.cloth.cost = 0;
         if (!config.paused) this.director.advance(dt * config.rate);
         else this.w.steps = 0;
+        this.extension?.update();
         this.meter.simCPU = performance.now() - start;
       }
       this.view.frame(this.shot, dt);

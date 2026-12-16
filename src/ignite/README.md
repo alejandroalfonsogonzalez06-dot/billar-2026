@@ -14,6 +14,7 @@ EN · Billiards physics and 3D graphics engine built on WebGL 2 and Three.js. Po
 | `view/` | Escena, materiales, cámara, partículas y posproceso. | Scene, materials, camera, particles and post-processing. |
 | `ui/` | Interfaz del sandbox. | Sandbox interface. |
 | `audio.ts`, `config.ts`, `equipment.ts`, `fiber-settings.ts` | Sonido, perfiles de calidad, equipamiento y ajustes del paño. | Sound, quality profiles, equipment and cloth settings. |
+| `extension.ts` | Punto de extensión opcional del sandbox: un panel propio y avisos de cada tiro. | Optional sandbox extension point: one custom panel and shot hooks. |
 | `main.ts`, `app.ts` | Aplicación autónoma del sandbox (`/sandbox.html`). | Standalone sandbox application (`/sandbox.html`). |
 
 ## Reglas / Rules

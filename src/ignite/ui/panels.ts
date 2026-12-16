@@ -235,7 +235,10 @@ export function panel(id: string, app: App) {
         focus
       );
     case 'help':
-      return controls
+      return [
+        ...controls,
+        ...(app.extension ? [[app.extension.title, app.extension.key.toUpperCase()]] : []),
+      ]
         .map(([label, key]) => '<div class="helpRow">' + label + '<kbd>' + key + '</kbd></div>')
         .join('');
     case 'volume':
@@ -345,6 +348,6 @@ export function panel(id: string, app: App) {
         '<br>Rasterización PBR · reflejos analíticos · paño instanciado. Memoria aproximada sin texturas auxiliares ni geometría.</p>'
       );
     default:
-      return '';
+      return app.extension?.id === id ? app.extension.panel() : '';
   }
 }
