@@ -1,13 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { PhysicsEngine } from '../../src/physics';
 import { createCpuPort } from '../../src/ai';
 import { searchCpuDecision } from '../../src/ai';
 import type { CpuDecisionContext, CpuWorkerResponse } from '../../src/ai';
 import { gamePhysics } from '../../src/adapters/ignite/game-physics';
 import { createGameRules } from '../../src/rules';
-import { createDefaultTable } from '../../src/physics';
+import { createDefaultTable } from '../../src/adapters/ignite/rack';
 
-const physics = new PhysicsEngine();
+const physics = gamePhysics;
 const baseState = physics.createRack('cpu-test', 'duel');
 
 function context(ballInHand = false) {

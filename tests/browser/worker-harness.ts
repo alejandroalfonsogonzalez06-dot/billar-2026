@@ -1,7 +1,7 @@
 import type { PhysicsState } from '@shared';
 import { createCpuPort } from '../../src/ai';
 import type { CpuWorkerRequest, CpuWorkerResponse } from '../../src/ai';
-import { createDefaultTable } from '../../src/physics';
+import { createDefaultTable } from '../../src/adapters/ignite/rack';
 import type { CpuDecisionContext } from '../../src/ai';
 
 const output = document.querySelector<HTMLElement>('#result');

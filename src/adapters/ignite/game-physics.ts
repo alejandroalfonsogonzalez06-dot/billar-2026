@@ -4,10 +4,10 @@ import {
   type PhysicsEvent,
   type PhysicsState,
   type ShotInput,
+  type Vec2,
 } from '@shared';
 import type { PhysicsPort } from '../../engine/ports';
-import type { Vec2 } from '@shared';
-import { createRack } from '../../physics/rack';
+import { createRack } from './rack';
 import { preset } from '../../ignite/fiber-settings';
 import { Cloth } from '../../ignite/sim/cloth';
 import { World } from '../../ignite/sim/world';
