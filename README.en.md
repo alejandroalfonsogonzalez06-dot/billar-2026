@@ -79,7 +79,7 @@ Run the game:
 
     node server.js
 
-Open <http://localhost:5173> for the development panel or <http://localhost:5173/sandbox.html> for the IGNITE engine sandbox. You can also start the server with `pnpm dev`.
+Open <http://localhost:5173> to go straight into Pocket Chaos or <http://localhost:5173/debug.html> for the development panel. You can also start the server with `pnpm dev`.
 
 To deploy the frontend with Node, run `pnpm install --frozen-lockfile --prod=false` and `pnpm build` at build time. Keep `dist/` in the runtime environment, install the production dependencies, and start with `NODE_ENV=production node server.js`. The static server listens on `PORT` (5173 by default). The graphics demo runs in development. To serve the Django API as well, see the [deployment configuration](deploy/README.md).
 
@@ -123,4 +123,4 @@ The [portable distribution](docs/compiled-dist.md) supports root and nested path
 - [ ] The README is complete and up to date
 - [ ] All tests pass
 
-[Shared engine and sandbox](HANDOFF.md) · Run `pnpm dev` and open `/` or `/sandbox.html`.
+[Shared engine and sandbox](HANDOFF.md) · Run `pnpm dev` and open `/` or `/debug.html`.
