@@ -1,6 +1,7 @@
 import { World } from './sim/world.ts';
 import { initialShot } from './sim/cue.ts';
 import { Director } from './sim/scenarios.ts';
+import type { Extension } from './extension.ts';
 import { View } from './view/render.ts';
 import { Meter } from './view/metrics.ts';
 import { Sound } from './audio.ts';
@@ -15,7 +16,6 @@ import { config } from './config.ts';
 import { snapshot } from './sim/replay.ts';
 import { UI } from './ui/interface.ts';
 import { input } from './ui/input.ts';
-import type { Extension } from './extension.ts';
 
 export class App {
   w = new World();
@@ -82,10 +82,10 @@ export class App {
     this.ui.notice('Performance · textura sin geometría. Se conserva el estado de la mesa.', 4600);
   }
   load(index: number) {
-    this.extension?.beforeLoad();
     this.view.post.cancel();
     this.view.particles.reset();
     this.selected = 0;
+    this.extension?.beforeLoad();
     this.director.load(index);
     this.view.bags.forEach((b) => b.update(true));
     this.replay = undefined;
