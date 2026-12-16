@@ -4,7 +4,7 @@
  * The engine only knows these interfaces, never the concrete code. Until a group's real
  * implementation is ready, the mocks in ./mocks are used so nobody is blocked.
  *
- *   PhysicsPort  -> group 1 (src/physics)
+ *   PhysicsPort  -> group 1 (IGNITE, connected from src/adapters/ignite)
  *   RulesPort    -> group 3 (src/rules)
  *   ScoringPort  -> group 3 (src/scoring)
  *   CpuPort      -> group 3 (src/ai)

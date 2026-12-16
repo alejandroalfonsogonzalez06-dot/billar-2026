@@ -10,14 +10,13 @@ pocket-chaos/
     storage/      # Guardado local (hoy localStorage, sustituible por IndexedDB), migraciones y autoguardado
     api/          # Cliente HTTP y sincronización
     debug/        # Panel provisional de desarrollo y demo de gráficos
-    physics/  render/  cameras/  input/   # Propuestas de los grupos 1 y 2, aún sin conectar al juego
     rules/  scoring/  run/  abilities/  ai/  effects/  audio/  ui/   # Pendientes: hoy son mocks
     app.ts  main.ts   # Raíz de composición y punto de entrada
   shared/         # Tipos y contratos compartidos
   backend/        # Django (H7)
   docs/  .github/workflows/
 ```
-Regla: lo marcado como **TS puro** (`shared`, `physics`, `engine` y los pendientes) no puede importar DOM, React ni Three.js (lo controla la regla de lint `no-restricted-imports`). `src/ignite` no puede importar nada del juego, y su simulación (`ignite/sim`) tampoco puede usar el DOM, aunque sí las matemáticas de Three.js.
+Regla: lo marcado como **TS puro** (`shared`, `engine` y los pendientes) no puede importar DOM, React ni Three.js (lo controla la regla de lint `no-restricted-imports`). `src/ignite` no puede importar nada del juego, y su simulación (`ignite/sim`) tampoco puede usar el DOM, aunque sí las matemáticas de Three.js.
 
 ## 2. Flujo
 ```mermaid

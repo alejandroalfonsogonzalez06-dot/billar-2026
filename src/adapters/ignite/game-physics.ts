@@ -6,7 +6,7 @@ import {
   type ShotInput,
 } from '@shared';
 import type { PhysicsPort } from '../../engine/ports';
-import { createRack } from '../../physics/rack';
+import { createRack } from './rack';
 import { preset } from '../../ignite/fiber-settings';
 import { Cloth } from '../../ignite/sim/cloth';
 import { World } from '../../ignite/sim/world';

@@ -17,6 +17,7 @@
 
 ### Removed / Eliminado
 
+- [2026-12-16-remove-unused-engines](docs/changes/2026-12-16-remove-unused-engines.md) — Se retiran el motor de física propio, el render 2D, las cámaras, el input y la demo de gráficos, que el juego no usaba. / The own physics engine, the 2D render, cameras, input and graphics demo that the game did not use are removed.
 - [2026-12-16-ignite-dead-code](docs/changes/2026-12-16-ignite-dead-code.md) — Se elimina código sin uso en IGNITE y en el motor del juego. / Unused code is removed from IGNITE and the game engine.
 ### Security / Seguridad
 
