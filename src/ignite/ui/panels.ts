@@ -142,6 +142,7 @@ const controls = [
   ['Cámaras', '1 a 6'],
   ['Vista cenital (2D)', '6 · V'],
   ['Tirar en 2D', 'Mover para apuntar · mantener y soltar clic'],
+  ['Tirar en 2D (táctil)', 'Tocar para apuntar · mantener y soltar'],
   ['Fijar dirección en 2D', 'Clic corto'],
   ['Seguir el contacto', 'C'],
   ['Inspeccionar paño', 'Alt + clic'],

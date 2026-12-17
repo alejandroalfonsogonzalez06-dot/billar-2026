@@ -3,7 +3,7 @@ import { config } from '../config.ts';
 import type { World } from '../sim/world.ts';
 import { R, clamp } from '../sim/table.ts';
 import type { Shot } from '../sim/cue.ts';
-import { TOP_DOWN_FOCAL, topDownFrame } from './top-down.ts';
+import { TOP_DOWN_FOCAL, mainPointer, startsTopDown, topDownFrame } from './top-down.ts';
 const V = T.Vector3;
 export const modes = [
   'Orbital',
@@ -38,8 +38,11 @@ export class Rig {
   retainEV = false;
   contactFollow = false;
   offset = 0;
-  /** Bird's-eye view chosen by the player: it survives scene loads and resets. */
-  topDown = false;
+  /**
+   * Bird's-eye view: it survives scene loads and resets. Touch devices start in it,
+   * computers start in 3D; the player can switch with 6 or V either way.
+   */
+  topDown = startsTopDown(mainPointer());
   /** Where sound is heard from. In the bird's-eye view it stays close to the table. */
   private readonly ear = new T.PerspectiveCamera(42, 1, 0.01, 35);
   get listener(): T.PerspectiveCamera {

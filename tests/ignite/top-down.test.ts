@@ -9,6 +9,7 @@ import {
   aimAt,
   chargePower,
   nextAim,
+  startsTopDown,
   topDownFrame,
 } from '../../src/ignite/view/top-down.ts';
 
@@ -145,5 +146,21 @@ describe('Rig in bird’s-eye mode', () => {
     expect(rig.listener.position.y).toBeLessThan(1.5);
     rig.setMode(0, w, shot);
     expect(rig.listener).toBe(rig.camera);
+  });
+});
+
+describe('starting view by device', () => {
+  it('phones and tablets (finger, no hover) start in the bird’s-eye view', () => {
+    expect(startsTopDown({ coarse: true, hover: false })).toBe(true);
+  });
+
+  it('computers start in 3D, also laptops with a touch screen', () => {
+    expect(startsTopDown({ coarse: false, hover: true })).toBe(false);
+    expect(startsTopDown({ coarse: false, hover: false })).toBe(false);
+  });
+
+  it('a Rig outside a browser starts in 3D', () => {
+    const rig = new Rig();
+    expect(rig.topDown).toBe(false);
   });
 });

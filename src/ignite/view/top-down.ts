@@ -96,3 +96,24 @@ export function nextAim(
   const next = current + moved * FINE_AIM;
   return Math.atan2(Math.sin(next), Math.cos(next));
 }
+
+/** What the browser says about the main pointer, from `matchMedia`. */
+export type PointerInfo = { coarse: boolean; hover: boolean };
+
+/**
+ * Phones and tablets start in the bird's-eye view; computers start in 3D.
+ * The main pointer decides: a finger (coarse, no hover) means a touch device. A laptop
+ * with a touch screen still has a mouse or touchpad as main pointer, so it stays in 3D.
+ */
+export function startsTopDown(pointer: PointerInfo): boolean {
+  return pointer.coarse && !pointer.hover;
+}
+
+/** Reads the main pointer from the browser. Outside a browser it counts as a computer. */
+export function mainPointer(): PointerInfo {
+  if (typeof matchMedia !== 'function') return { coarse: false, hover: true };
+  return {
+    coarse: matchMedia('(pointer: coarse)').matches,
+    hover: matchMedia('(hover: hover)').matches,
+  };
+}

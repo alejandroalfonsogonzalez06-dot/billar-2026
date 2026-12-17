@@ -184,6 +184,13 @@ export function input(app: App) {
         top.locked = false;
         app.shoot();
       } else {
+        if (e.pointerType === 'touch') {
+          // No hover on a touch screen: a tap aims at the touched point.
+          top.locked = false;
+          aimTop(e);
+          drag = false;
+          return;
+        }
         top.locked = !top.locked;
         if (!top.locked) aimTop(e);
         ui.notice(
