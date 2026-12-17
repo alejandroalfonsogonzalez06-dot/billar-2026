@@ -174,10 +174,13 @@ export function input(app: App) {
   };
   canvas.onpointerup = (e) => {
     if (isTop() && top.pressing) {
-      const charged = top.charging;
+      // Use the clock, not the frame loop: frames can be slow or throttled.
+      const held = (performance.now() - top.since) / 1000;
       top.pressing = top.charging = false;
       cancelAnimationFrame(top.raf);
-      if (charged) {
+      if (held >= CHARGE.delay) {
+        shot.power = chargePower(held);
+        ui.sync();
         top.locked = false;
         app.shoot();
       } else {
